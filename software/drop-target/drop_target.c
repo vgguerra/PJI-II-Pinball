@@ -59,9 +59,12 @@
 #define ANGULO_REPOUSO 62.0
 #define ANGULO_LEVANTA 137.0
 
-#define TEMPO_DE_GIRO_MS   600
-#define TEMPO_NO_TOPO_MS   500
-#define ESPERA_ANTES_MS   2000   /* da queda do alvo até o braço começar */
+/* Tempos do ciclo, em ms. São variáveis e não constantes porque achar o
+ * valor certo é tentativa e erro com a mecânica na mão, e recompilar a cada
+ * tentativa atrapalha. Ver --giro, --topo e --espera. */
+static long tempo_de_giro = 600;   /* dado ao servo para chegar no ângulo   */
+static long tempo_no_topo = 500;   /* alvo assentando no engate da gaiola   */
+static long espera_antes  = 2000;  /* da queda do alvo até o braço começar  */
 
 /* Linha da chave, em numeração BCM — a mesma que o kernel usa. BCM 23 é o
  * furo físico 16. Está no banco de 16 entradas de sensores do projeto
@@ -196,28 +199,38 @@ static void descarta_eventos(int linha_fd)
     fcntl(linha_fd, F_SETFL, antes);
 }
 
+/* Imprime o pulso junto do ângulo, igual ao --calibra do servo_sobe, para os
+ * dois poderem ser comparados linha a linha quando um parecer fazer coisa
+ * diferente do outro. */
 static int ciclo_do_servo(const Pwm *pwm)
 {
-    printf("  levanta %5.1f graus\n", ANGULO_LEVANTA);
+    printf("  levanta %5.1f graus  ->  pulso %ld us\n",
+           ANGULO_LEVANTA, pwm_pulso_de(ANGULO_LEVANTA) / 1000);
     if (pwm_angulo(pwm, ANGULO_LEVANTA) != 0) return -1;
-    dorme_ms(TEMPO_DE_GIRO_MS);
+    dorme_ms(tempo_de_giro);
 
-    dorme_ms(TEMPO_NO_TOPO_MS);
+    printf("  segura  %ld ms no topo\n", tempo_no_topo);
+    dorme_ms(tempo_no_topo);
 
-    printf("  volta   %5.1f graus\n", ANGULO_REPOUSO);
+    printf("  volta   %5.1f graus  ->  pulso %ld us\n",
+           ANGULO_REPOUSO, pwm_pulso_de(ANGULO_REPOUSO) / 1000);
     if (pwm_angulo(pwm, ANGULO_REPOUSO) != 0) return -1;
-    dorme_ms(TEMPO_DE_GIRO_MS);
+    dorme_ms(tempo_de_giro);
     return 0;
 }
 
 int main(int argc, char **argv)
 {
     const char *gpiochip = NULL;
-    int pwmchip = -1, canal = 0, em_pe_pressionada = 1;
+    int pwmchip = -1, canal = 0, em_pe_pressionada = 1, so_um_ciclo = 0;
 
     for (int i = 1; i < argc; i++) {
         int tem_valor = (i + 1 < argc);
         if (!strcmp(argv[i], "--chave-solta-em-pe")) em_pe_pressionada = 0;
+        else if (!strcmp(argv[i], "--ciclo")) so_um_ciclo = 1;
+        else if (!strcmp(argv[i], "--giro")   && tem_valor) tempo_de_giro = atol(argv[++i]);
+        else if (!strcmp(argv[i], "--topo")   && tem_valor) tempo_no_topo = atol(argv[++i]);
+        else if (!strcmp(argv[i], "--espera") && tem_valor) espera_antes  = atol(argv[++i]);
         else if (!strcmp(argv[i], "--gpiochip") && tem_valor) gpiochip = argv[++i];
         else if (!strcmp(argv[i], "--chip")  && tem_valor) pwmchip = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--canal") && tem_valor) canal   = atoi(argv[++i]);
@@ -227,7 +240,14 @@ int main(int argc, char **argv)
                    "  Por padrao o alvo EM PE mantem a chave PRESSIONADA, que e\n"
                    "  como a nossa gaiola esta montada: a queda SOLTA a chave.\n\n"
                    "  --chave-solta-em-pe   para o arranjo oposto, em que o alvo\n"
-                   "                        caido e que pressiona a chave.\n", argv[0]);
+                   "                        caido e que pressiona a chave\n"
+                   "  --ciclo               faz um ciclo agora e sai, sem esperar\n"
+                   "                        a chave. serve para comparar com o\n"
+                   "                        --calibra do bancada/servo_sobe\n"
+                   "  --giro MS             tempo dado ao servo para chegar (%ld)\n"
+                   "  --topo MS             tempo segurando no topo (%ld)\n"
+                   "  --espera MS           da queda ate o braco comecar (%ld)\n",
+                   argv[0], tempo_de_giro, tempo_no_topo, espera_antes);
             return strcmp(argv[i], "--help") && strcmp(argv[i], "-h") ? 2 : 0;
         }
     }
@@ -255,7 +275,7 @@ int main(int argc, char **argv)
     Pwm pwm;
     if (pwm_abre(&pwm, pwmchip, canal, ANGULO_REPOUSO) != 0)
         return 1;
-    dorme_ms(TEMPO_DE_GIRO_MS);
+    dorme_ms(tempo_de_giro);
 
     /* Armar o mecanismo antes de começar a escutar. Se o jogo anterior
      * terminou com o alvo derrubado, ele está derrubado agora, e começar
@@ -296,6 +316,15 @@ int main(int argc, char **argv)
     }
 
     descarta_eventos(linha_fd);
+    if (so_um_ciclo) {
+        printf("\num ciclo, a pedido (--ciclo)\n");
+        int r = ciclo_do_servo(&pwm);
+        pwm_solta(&pwm);
+        close(linha_fd);
+        close(chip_fd);
+        return r ? 1 : 0;
+    }
+
     printf("\npronto. derrube o alvo. Ctrl+C para sair.\n");
 
     long ultima = 0;
@@ -319,8 +348,8 @@ int main(int argc, char **argv)
         if (t - ultima < DEBOUNCE_US / 1000) continue;
         ultima = t;
 
-        printf("\nalvo caiu. esperando %d ms\n", ESPERA_ANTES_MS);
-        dorme_ms(ESPERA_ANTES_MS);
+        printf("\nalvo caiu. esperando %ld ms\n", espera_antes);
+        dorme_ms(espera_antes);
         if (parar) break;
 
         if (ciclo_do_servo(&pwm) != 0)

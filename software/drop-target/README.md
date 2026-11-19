@@ -217,9 +217,32 @@ sudo ./bancada/servo_sobe --help
 O ciclo é **repouso → levanta → volta ao repouso**. A volta não é enfeite: com o braço levantado ele
 fica no caminho do alvo, e a bola não consegue derrubá-lo de novo.
 
-Entre levantar e recolher há uma pausa de 500 ms (`TEMPO_NO_TOPO_MS`), para o alvo assentar no
-engate antes de perder o apoio do braço. **Se o alvo cair sozinho logo depois de levantar, é esse
-número que precisa aumentar** — não o ângulo.
+### Quando o jogo parece fazer coisa diferente do `--calibra`
+
+Os dois mandam o **mesmo pulso** para o mesmo ângulo, pela mesma função. O que muda é o **tempo**:
+no `--calibra` o braço vai ao ângulo e **fica** enquanto você olha; no jogo ele segura 500 ms e
+volta. Se o alvo não travar no engate nesse meio tempo, ele cai de volta assim que o braço sai — e
+dá a impressão de que não subiu.
+
+Para comparar os dois lado a lado, sem depender da chave:
+
+```bash
+sudo ./drop_target --ciclo
+```
+
+Faz um ciclo agora e sai. Ele imprime ângulo **e pulso**, igual ao `--calibra`, então dá para
+conferir linha a linha que o comando é o mesmo.
+
+Os três tempos são ajustáveis sem recompilar:
+
+```bash
+sudo ./drop_target --ciclo --topo 1500     # segura mais tempo no topo
+sudo ./drop_target --giro 900              # da mais tempo ao servo chegar
+sudo ./drop_target --espera 3000           # espera mais da queda ate comecar
+```
+
+**Se o alvo cai de volta logo depois de levantar, é `--topo` que precisa aumentar** — não o ângulo.
+Ache o valor que funciona e fixe em `tempo_no_topo`, no alto do [`drop_target.c`](drop_target.c).
 
 ## Ângulos
 
