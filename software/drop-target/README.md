@@ -225,36 +225,47 @@ número que precisa aumentar** — não o ângulo.
 
 Medidos na bancada, com a gaiola e o alvo montados:
 
-| | graus | pulso |
-|---|---:|---:|
-| Repouso | **117** | 1705 µs |
-| Levanta | **180** | 2300 µs |
-| Curso | 63 | |
+| | graus | pulso | margem até a ponta |
+|---|---:|---:|---:|
+| Repouso | **62** | 1186 µs | 62° |
+| Levanta | **137** | 1894 µs | 43° |
+| Curso | 75 | | |
 
-### ⚠️ O levanta está na ponta da escala
+Os dois caem no meio da escala, com folga dos dois lados. Isso importa: servo trabalhando
+encostado na ponta fica empurrando contra o batente interno, e é assim que o SG90 queima.
 
-180 é o fim do curso do servo — ali ele encosta no batente interno. Funciona, mas **não sobra
-folga**: se a mecânica pedir um pouco mais, não tem de onde tirar, e o motor fica empurrando contra
-o próprio batente. É assim que o SG90 queima, e ele não tem proteção de corrente.
+### O curso bate com a simulação
 
-O risco no jogo é limitado, porque o programa corta o pulso ao fim de cada ciclo e o servo só fica
-forçando por cerca de 1 s. Mas no `--calibra`, que segura o pulso, ele forçaria até você sair.
-
-**O conserto não é no software.** É reassentar a corneta um ou dois dentes no eixo estriado, de modo
-que os 63° de curso caiam no meio da escala em vez de encostados no fim dela. Depois disso,
-recalibre: os dois números mudam, o curso de 63° continua o mesmo, e aí sobra margem dos dois lados.
-
-Vale fazer isso antes de montar os outros dois conjuntos, para os três saírem iguais e com folga.
-
-### Sobre a simulação
-
-A simulação mecânica previa **75°** de curso
+A simulação mecânica prevê **75°**
 ([`drop-target-simulation.scad`](../../mecanica/modelos-3d/drop-target/simulation/drop-target-simulation.scad):
-`arm_rest_angle = -35`, `arm_lift_angle = -110`). O primeiro servo pediu 43°, este pediu 63°.
+`arm_rest_angle = -35`, `arm_lift_angle = -110`), e a peça montada deu exatamente isso.
 
-Essa variação entre servos é esperada, porque cada corneta entra numa posição diferente do eixo
-estriado — mas os três números estarem espalhados assim é sinal de que a geometria do braço na
-simulação merece conferência antes de repetir o conjunto três vezes.
+Vale registrar como chegamos aqui, porque a conclusão anterior estava errada. Duas calibrações
+deram 43° e 63°, e aquilo foi tomado por variação entre servos. Não era: a corneta estava assentada
+num dente que punha o levanta na ponta da escala, então **o servo acabava antes do alvo subir**, e o
+que se media era "até onde dá", não "onde o alvo levanta". Reassentar a corneta no meio da escala
+fez o número bater com o desenho.
+
+Duas consequências:
+
+- **A geometria do braço na simulação está certa.** Não precisa ser revista antes de repetir o
+  conjunto — era uma pendência aberta e está fechada.
+- **Nos outros dois conjuntos, curso muito diferente de 75° não é peculiaridade do servo.** É
+  corneta no dente errado, e o conserto é reassentá-la, não compensar no software. O programa avisa
+  quando o curso foge mais de 15° disso.
+
+### Reassentar a corneta
+
+O eixo é estriado, com cerca de 20 dentes, uns 17° cada. **Nunca gire o eixo com a mão** — ligado
+você luta contra o motor, desligado você descasca o redutor. O que se move é a corneta.
+
+1. Deixe o servo segurando o ângulo de repouso: `sudo ./bancada/servo_sobe --angulo 62 --segura`
+2. Com ele segurando, tire o parafuso central e puxe a corneta **reto para cima**, sem alavanca.
+3. Recoloque na posição física de repouso — logo abaixo do alvo caído, sem encostar.
+4. Aperte, `Ctrl+C`, e recalibre com `--calibra` para confirmar.
+
+Com o servo travado no ângulo, o que você está escolhendo é o que aquele ângulo significa
+fisicamente. Com o servo solto o eixo roda e a referência se perde.
 
 ## Calibrar os ângulos
 

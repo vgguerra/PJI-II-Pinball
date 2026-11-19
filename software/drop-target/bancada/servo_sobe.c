@@ -31,21 +31,24 @@
  * um curso fixo prende os dois valores a um curso que talvez não seja o seu,
  * e impede o caso em que levantar significa DIMINUIR o ângulo, que acontece
  * conforme o lado para onde a corneta ficou apontando. */
-#define ANGULO_REPOUSO 117.0
-#define ANGULO_LEVANTA 180.0
+#define ANGULO_REPOUSO 62.0
+#define ANGULO_LEVANTA 137.0
 
 /* Conferência de sanidade: se alguém mexer nos dois ângulos e o curso fugir
  * muito disto, é sinal de corneta encaixada no dente errado do eixo. */
-#define CURSO_ESPERADO 63.0
-
-/* ATENÇÃO: o levanta está em 180, que é a ponta da escala — o servo chega ao
- * batente interno dele ali. Isso funciona, mas não sobra folga: se a
- * mecânica pedir um pouco mais, não tem de onde tirar, e o motor fica
- * empurrando contra o próprio batente, que é como o SG90 queima.
+/* 75 graus, que é exatamente o que a simulação mecânica previa
+ * (drop-target-simulation.scad: arm_rest_angle = -35, arm_lift_angle = -110).
  *
- * O conserto não é no software: é reassentar a corneta um ou dois dentes no
- * eixo estriado, para os 63 graus de curso caírem no meio da escala em vez
- * de encostados no fim dela. Ver o README. */
+ * Vale saber como chegamos aqui. Duas calibrações anteriores deram 43 e 63
+ * graus, e eu as tomei por variação entre servos. Não eram: a corneta estava
+ * assentada num dente que punha o levanta na ponta da escala, então o servo
+ * acabava antes do alvo subir, e o que se media era "até onde dá", não "onde
+ * o alvo levanta". Reassentar a corneta no meio da escala fez o número bater
+ * com o desenho.
+ *
+ * Fica a lição para os outros dois conjuntos: curso muito diferente de 75
+ * não é peculiaridade do servo, é corneta no dente errado. */
+#define CURSO_ESPERADO 75.0
 
 #define TEMPO_DE_GIRO_MS 600
 #define TEMPO_NO_TOPO_MS 500

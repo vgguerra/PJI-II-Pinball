@@ -56,8 +56,8 @@
 #include <unistd.h>
 
 /* Ângulos medidos na bancada. Os mesmos do servo_sobe.c. */
-#define ANGULO_REPOUSO 117.0
-#define ANGULO_LEVANTA 180.0
+#define ANGULO_REPOUSO 62.0
+#define ANGULO_LEVANTA 137.0
 
 #define TEMPO_DE_GIRO_MS   600
 #define TEMPO_NO_TOPO_MS   500
