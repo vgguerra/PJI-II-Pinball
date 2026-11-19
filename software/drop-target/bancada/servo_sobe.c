@@ -31,12 +31,21 @@
  * um curso fixo prende os dois valores a um curso que talvez não seja o seu,
  * e impede o caso em que levantar significa DIMINUIR o ângulo, que acontece
  * conforme o lado para onde a corneta ficou apontando. */
-#define ANGULO_REPOUSO 51.0
-#define ANGULO_LEVANTA 102.0
+#define ANGULO_REPOUSO 117.0
+#define ANGULO_LEVANTA 180.0
 
 /* Conferência de sanidade: se alguém mexer nos dois ângulos e o curso fugir
  * muito disto, é sinal de corneta encaixada no dente errado do eixo. */
-#define CURSO_ESPERADO 43.0
+#define CURSO_ESPERADO 63.0
+
+/* ATENÇÃO: o levanta está em 180, que é a ponta da escala — o servo chega ao
+ * batente interno dele ali. Isso funciona, mas não sobra folga: se a
+ * mecânica pedir um pouco mais, não tem de onde tirar, e o motor fica
+ * empurrando contra o próprio batente, que é como o SG90 queima.
+ *
+ * O conserto não é no software: é reassentar a corneta um ou dois dentes no
+ * eixo estriado, para os 63 graus de curso caírem no meio da escala em vez
+ * de encostados no fim dela. Ver o README. */
 
 #define TEMPO_DE_GIRO_MS 600
 #define TEMPO_NO_TOPO_MS 500
