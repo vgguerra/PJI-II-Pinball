@@ -22,14 +22,13 @@
 // Unidades: mm. Orientação: Z = 0 é a face que encosta na parede, e a peça
 // cresce para fora da mesa. É também a posição de impressão.
 //
-// ESBOÇO — medidas marcadas com "(conferir)" ainda são estimativas.
 $fn = 96;
 eps = 0.05;
 
 // ---------------------------------------------------------------------------
 // Mola
 // ---------------------------------------------------------------------------
-// Medidos com régua na mola real; o diâmetro externo saiu de foto (conferir).
+// Medidos na mola real.
 spring_free_length = 58.3;
 spring_solid_length = 17.0;     // espiras encostadas, compressão máxima
 spring_outer_diameter = 9.5;

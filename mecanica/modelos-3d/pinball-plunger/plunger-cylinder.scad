@@ -23,7 +23,6 @@
 // dentro dele — é um teto anelar de 6,5 mm, e o suporte sai fácil porque o
 // bolso é largo e aberto.
 //
-// ESBOÇO — medidas marcadas com "(conferir)" ainda são estimativas.
 $fn = 120;
 eps = 0.05;
 
@@ -50,15 +49,14 @@ rod_clearance = 0.9;        // mesma folga que funcionou no pegador
 // ---------------------------------------------------------------------------
 // Rebaixo da cabeça da haste, no fundo
 // ---------------------------------------------------------------------------
-head_recess_diameter = 20.0;    // "algo em volta de 2 cm", como na peça atual
-head_recess_depth = 10.0;       // cabeça mais pescoço do parafuso (conferir)
+head_recess_diameter = 20.0;    // 20 mm, como na peça atual
+head_recess_depth = 10.0;       // cabeça mais pescoço do parafuso
 
 // ---------------------------------------------------------------------------
 // Mola e o anel que segura a ponta dela
 // ---------------------------------------------------------------------------
-// (conferir) O diâmetro externo saiu de medição em foto, não de paquímetro, e
-// é ele que dimensiona o anel: mola mais grossa e o anel aperta nela, mola bem
-// mais fina e ela dança lá dentro. Meça com paquímetro antes de imprimir.
+// O diâmetro externo é o que dimensiona o anel: mola mais grossa e o anel
+// aperta nela, mola bem mais fina e ela dança lá dentro.
 spring_outer_diameter = 9.5;
 spring_free_length = 58.3;      // medido com régua
 spring_solid_length = 17.0;     // espiras encostadas
@@ -68,7 +66,7 @@ spring_solid_length = 17.0;     // espiras encostadas
 // coubesse no miolo da mola — por isso ele a abraça por fora.
 retainer_clearance = 1.5;       // folga para a ponta da mola entrar
 retainer_wall = 1.5;
-retainer_height = 2.0;          // "algo em torno de 2 mm", do seu esboço
+retainer_height = 2.0;
 
 // ---------------------------------------------------------------------------
 // Parede do gabinete

@@ -15,24 +15,22 @@ sensores em tempo real, protocolos de comunicação), programação (máquina de
 pontuação, concorrência) e mecânica (estrutura, modelagem 3D, impressão aditiva, ajuste de
 mecanismos móveis).
 
-## 1.2 Escopo entregue pela etapa anterior
+## 1.2 O que existe hoje
 
-A equipe anterior, duas pessoas ao longo de um semestre, entregou quatro frentes.
+O projeto eletrônico é um esquemático completo, com Raspberry Pi 4, três expansores PCF8574, três
+drivers L293D, sensores e atuadores. Nada dele foi montado ainda, e ele tem erros estruturais já
+levantados. Detalhes em [02. Hardware](02-hardware.md) e em
+[05. Pendências e roadmap](05-pendencias-e-roadmap.md).
 
-O projeto mecânico inclui a modelagem 3D da mesa e dos obstáculos, com peças já impressas: bumpers,
-flippers, injetor de bolas e repositor. Detalhes em [Mecânica](../docs/07-mecanica.md).
+A mecânica é modelada em OpenSCAD e versionada em
+[`mecanica/modelos-3d`](../mecanica/modelos-3d/README.md): o mecanismo completo do flipper nos dois
+lados, o drop target com simulação do ciclo, o pegador do lançador, os divisores de inlane e outlane
+e o pé telescópico do gabinete. Detalhes em [04. Mecânica](../docs/04-mecanica.md).
 
-O projeto eletrônico é um esquemático completo feito no Proteus, com Raspberry Pi 4, três expansores
-PCF8574, três drivers L293D, sensores e atuadores. Detalhes em
-[02. Arquitetura de hardware](02-arquitetura-hardware.md).
+O software que roda hoje é o acionamento do drop target, escrito em C e falando direto com o kernel
+da Raspberry Pi. Detalhes em [03. Software](03-software.md).
 
-A simulação validou a comunicação I²C entre a Raspberry Pi e o PCF8574 dentro do Proteus, antes da
-montagem física. 
-
-Os drivers de software são duas classes Python, `Raspberry` e `Pcf8574`, que abstraem o acesso a
-GPIO e I²C. Detalhes em [06. Software](06-software.md).
-
-O que não foi entregue: a lógica do jogo, a integração final e a montagem completa da máquina.
+O que ainda não existe: a lógica do jogo, a integração final e a montagem completa da máquina.
 
 ## 1.3 Como um pinball funciona
 
@@ -95,10 +93,10 @@ no caminho crítico. Por isso os 13 sensores foram para GPIOs dedicados.
 pino, insuficiente para acionar LEDs com brilho adequado e muito abaixo do necessário para
 solenoides. O L293D resolve isso funcionando como estágio de potência.
 
-**Migração planejada para RTOS em ESP32.** Python rodando sobre Linux não garante o determinismo
-temporal que os flippers exigem. A conclusão da etapa anterior foi que a Pi deve cuidar da lógica
-de alto nível e um microcontrolador com RTOS deve cuidar do tempo real. Ver
-[07. Pendências e roadmap](07-pendencias-e-roadmap.md).
+**Migração planejada para RTOS em ESP32.** Código de espaço de usuário sobre Linux não garante o
+determinismo temporal que os flippers exigem. A direção definida é a Pi cuidar da lógica de alto
+nível e um microcontrolador com RTOS cuidar do tempo real. Ver
+[05. Pendências e roadmap](05-pendencias-e-roadmap.md).
 
 ## 1.5 Glossário
 
@@ -119,4 +117,4 @@ de alto nível e um microcontrolador com RTOS deve cuidar do tempo real. Ver
 
 ---
 
-Próximo: [02. Arquitetura de hardware](02-arquitetura-hardware.md)
+Próximo: [02. Hardware](02-hardware.md)

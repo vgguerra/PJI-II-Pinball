@@ -57,6 +57,19 @@ estavam instaladas as guias de bola brancas, um poste amarelo e alguns reforços
 montagem existiam: três maiores no arco superior, dois com anel na região dos flippers e vários de
 parafuso ao longo das bordas.
 
+### A mesa em 03/12/2026
+
+![Playfield com os flippers e os divisores de inlane e outlane montados](docs/assets/playfield-com-mecanismos.jpg)
+
+Os dois flippers estão montados no fim da mesa, com os divisores de inlane e outlane posicionados ao
+lado de cada um, e a mesa já está inclinada sobre a rampa de madeira, com a bola em jogo. É a primeira
+vez que o caminho da bola até o dreno existe de verdade.
+
+![Os flippers sendo acionados com a bola em jogo](docs/assets/pinball-em-funcionamento.gif)
+
+Os flippers rebatendo a bola. O acionamento é mecânico, pelo botão e pela haste de cada lado, que
+fazem parte do próprio mecanismo impresso.
+
 ## Rodando o drop target
 
 O drop target é o único mecanismo com software. Na Raspberry Pi, com o overlay de PWM já configurado:
@@ -84,7 +97,7 @@ fatiar. O índice está em [`mecanica/modelos-3d`](mecanica/modelos-3d/README.md
 | Drop target, com simulação do ciclo | [`drop-target`](mecanica/modelos-3d/drop-target/README.md) |
 
 O histórico das peças da equipe anterior, as dificuldades relatadas e as recomendações de impressão
-estão em [`docs/07-mecanica.md`](docs/07-mecanica.md).
+estão em [`docs/04-mecanica.md`](docs/04-mecanica.md).
 
 ## Projeto eletrônico da equipe anterior
 
@@ -100,7 +113,7 @@ PJI-II-Pinball/
 │   └── modelos-3d/         modelos em OpenSCAD, um diretório por mecanismo
 ├── software/
 │   └── drop-target/        acionamento do drop target em C
-├── docs/                   foto da mesa e histórico da mecânica da equipe anterior
+├── docs/                   documento de mecânica e fotos da mesa
 ├── eletronica-2025-2/      projeto eletrônico da equipe anterior, preservado como referência
 └── README.md
 ```

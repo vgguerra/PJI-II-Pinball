@@ -53,7 +53,7 @@ Contando da ponta da fileira par, são o **1º, o 3º e o 6º** furo.
 
 GPIO18 foi escolhido por dois motivos: é PWM por hardware na Pi 4, e já aparece no esquemático do
 projeto sem função atribuída — não está no banco de 16 entradas de sensores
-([`eletronica-2025-2/05-pinout.md`](../../eletronica-2025-2/05-pinout.md), seção 5.1).
+([`eletronica-2025-2/02-hardware.md`](../../eletronica-2025-2/02-hardware.md), seção 2.5).
 
 **Confira a ordem dos fios antes de energizar.** No SG90 original é marrom / vermelho / laranja, com
 o vermelho no meio. Em clone pode vir preto / vermelho / amarelo. Se o vermelho não estiver no meio,
@@ -102,7 +102,7 @@ Ao iniciar, o programa lê a linha e diz em que nível ela está. Se não casar 
 configurado, ele avisa e diz qual opção usar — então não é preciso adivinhar.
 
 BCM23 está no banco de 16 entradas de sensores do projeto
-([`eletronica-2025-2/05-pinout.md`](../../eletronica-2025-2/05-pinout.md), seção 5.1), então é um pino já previsto para isso.
+([`eletronica-2025-2/02-hardware.md`](../../eletronica-2025-2/02-hardware.md), seção 2.5), então é um pino já previsto para isso.
 
 ### Repique
 
@@ -185,8 +185,9 @@ a escutar:
 arranjo : alvo em pe deixa a chave PRESSIONADA, entao a queda e a SUBIDA da linha
 linha agora: ALTO (chave aberta)
 alvo esta caido. levantando antes de comecar.
-  levanta 102.0 graus
-  volta    51.0 graus
+  levanta 137.0 graus  ->  pulso 1894 us
+  segura  500 ms no topo
+  volta    62.0 graus  ->  pulso 1186 us
 alvo em pe
 ```
 
@@ -315,7 +316,7 @@ Com o alvo montado na gaiola:
 Os dois são independentes: o levanta pode ser **menor** que o repouso, se a corneta ficou apontando
 para o outro lado.
 
-O programa imprime o curso resultante e avisa se ele fugir muito dos 43° medidos. Não impede nada —
+O programa imprime o curso resultante e avisa se ele fugir muito dos 75° medidos. Não impede nada —
 é para pegar corneta encaixada no dente errado do eixo estriado, que é estriado e só aceita poucas
 posições. Nesse caso remontar um dente é melhor que compensar no software, porque o curso errado
 custa torque justamente no fim, onde o alvo é mais pesado de levantar.
@@ -333,6 +334,3 @@ targets. Os três servos não cabem nesse caminho. As saídas são:
 
 O PCA9685 é o caminho normal em pinball caseiro, e vale decidir isso antes de imprimir os outros
 dois conjuntos.
-
-Além disso: a simulação mecânica previa 75° de curso e a peça real pediu 43. Vale conferir a
-geometria do braço no `.scad` antes de repetir o conjunto três vezes.

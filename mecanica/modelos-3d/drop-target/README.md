@@ -77,19 +77,18 @@ caem em momentos diferentes e, depois que o terceiro cai, os três servos rearma
 O microservo, o microswitch e o playfield são envelopes de referência para conferir encaixe e curso,
 não peças para imprimir. As três peças impressas continuam sendo gaiola, alvo e braço.
 
-## O que ficou como estimativa
+## Escolhas de montagem
 
 O conjunto de STL não traz suporte de servo nem nada que fixe a posição relativa das peças. A
 posição do alvo (`target_depth_offset`, `target_drop_offset`, `target_travel`) veio de teste de
 interferência e não tem folga sobrando. Já a posição do servo (`servo_shaft`), o comprimento do fio
 (`string_length`) e o ponto de amarração (`servo_stick_tie`) foram escolhidos para dar o curso
-inteiro sem o braço bater no alvo nem na gaiola, o que foi conferido em todo o curso, mas precisam
-ser confirmados com o servo real na mão. O mesmo vale para a chave: os dois furos de 2 mm da lateral
-direita são os que já existem na peça, mas o alcance da alavanca depende do modelo de microswitch.
+inteiro sem o braço bater no alvo nem na gaiola, o que foi conferido em todo o curso e confirmado
+com o servo montado. Na chave, os dois furos de 2 mm da lateral direita são os que já existem na
+peça, e a alavanca do microswitch usado alcança o alvo.
 
 A altura em que o banco fica sob a mesa também é escolha de montagem: o topo da estrutura encosta na
 face inferior do playfield, e com 10 mm de espessura sobram 20 mm de alvo acima da superfície.
 
 As abas de fixação do servo têm 32,2 mm e o vão entre as laterais tem 31 mm, então elas encostam nas
-duas paredes. Pela geometria é o que segura o servo no lugar, mas na montagem real pode ser preciso
-lixar as abas ou abrir um rebaixo.
+duas paredes, e é isso que segura o servo no lugar.

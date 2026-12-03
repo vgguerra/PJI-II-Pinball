@@ -17,13 +17,13 @@ e não depende de nada desta pasta.
 
 | Documento | Conteúdo |
 |---|---|
-| [01. Visão geral](01-visao-geral.md) | Objetivo, escopo entregue pela equipe anterior, decisões de arquitetura e glossário |
-| [02. Arquitetura de hardware](02-arquitetura-hardware.md) | Topologia do sistema, barramentos e alimentação |
-| [03. Componentes](03-componentes.md) | Cada componente do projeto, o que é e como é usado |
-| [04. Circuitos integrados](04-circuitos-integrados.md) | PCF8574 e L293D em detalhe |
-| [05. Pinagem e mapa de I/O](05-pinout.md) | Tabelas pino a pino de todos os CIs |
-| [06. Software](06-software.md) | As classes Python da equipe anterior, que não estão neste repositório |
-| [07. Pendências e roadmap](07-pendencias-e-roadmap.md) | Erros conhecidos do esquemático e próximos passos |
+| [01. Visão geral](01-visao-geral.md) | Objetivo, o que existe, como um pinball funciona, decisões de arquitetura e glossário |
+| [02. Hardware](02-hardware.md) | O que é necessário ter, topologia, alimentação, sensores, I²C, L293D, pinagem e recortes do esquemático |
+| [03. Software](03-software.md) | O que roda hoje, como preparar a Pi e a arquitetura de software recomendada |
+| [05. Pendências e roadmap](05-pendencias-e-roadmap.md) | Erros conhecidos do esquemático e próximos passos |
+
+A numeração segue a da equipe que consolidou a documentação. O 04 é o documento de
+[mecânica](../docs/04-mecanica.md), que ficou em `docs/`.
 
 ## Arquitetura prevista
 
@@ -71,7 +71,7 @@ corrente para acionar cargas, entrariam os L293D.
 - **Endereço I²C repetido.** Os três PCF8574 estão com os pinos de endereço ligados ao mesmo nó e ao
   terra, então todos respondem em `0x20`. Provavelmente é a causa das falhas intermitentes de
   comunicação relatadas pela equipe anterior. Detalhes em
-  [Pendências, item P1](07-pendencias-e-roadmap.md#p1-conflito-de-endereço-i2c-nos-três-pcf8574).
+  [Pendências, item P1](05-pendencias-e-roadmap.md#p1-conflito-de-endereço-i2c-nos-três-pcf8574).
 - **Solenoides sem estágio de potência.** Estão ligadas direto nos pinos dos expansores, que
   suportam no máximo 25 mA. Detalhes em
-  [Pendências, item P2](07-pendencias-e-roadmap.md#p2-acionamento-das-solenoides-não-projetado).
+  [Pendências, item P2](05-pendencias-e-roadmap.md#p2-acionamento-das-solenoides-não-projetado).

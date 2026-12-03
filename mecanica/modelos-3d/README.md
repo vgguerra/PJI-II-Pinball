@@ -7,8 +7,10 @@ ajustadas antes de imprimir.
 | Mecanismo | Pasta | Situação |
 |---|---|---|
 | Flipper | [`flipper`](flipper/) | versão 5, com os dois lados exportados |
+| Divisores de inlane e outlane | [`divisores-inlane-outlane`](divisores-inlane-outlane/) | extrudados do vetor, impressos e instalados |
 | Drop target | [`drop-target`](drop-target/README.md) | peças convertidas dos STL de referência, com simulação do ciclo |
-| Plunger handle | [`pinball-plunger`](pinball-plunger/README.md) | impresso e em ajuste de encaixe |
+| Lançador | [`pinball-plunger`](pinball-plunger/README.md) | pegador impresso; cilindro e alojamento modelados |
+| Pé telescópico | [`pe-telescopico-articulado`](pe-telescopico-articulado/) | dianteiro e traseiro exportados, ainda não impressos |
 
 ## Flipper
 
@@ -35,8 +37,40 @@ ficam de fora porque pedem orientação própria.
 
 Os STL já exportados estão separados por lado em
 [`flipper/export/lado_esquerdo`](flipper/export/lado_esquerdo/) e
-[`flipper/export/lado_direito`](flipper/export/lado_direito/), com as sete peças em cada: `alavanca`,
-`base`, `botao`, `eixo`, `flipper`, `guia_frontal` e `haste`.
+[`flipper/export/lado_direito`](flipper/export/lado_direito/), com as sete peças em cada:
+`alavanca`, `base_esquerdo` ou `base_direito`, `botao`, `eixo`, `flipper`, `guia_frontal` e `haste`.
+
+Vale saber o que realmente muda de um lado para o outro, porque nem tudo precisa ser impresso duas
+vezes:
+
+| Peça | Esquerdo contra direito |
+|---|---|
+| `botao`, `eixo` | idênticas: a mesma peça serve nos dois lados |
+| `flipper` | espelhada, mas a pá é simétrica: a mesma peça serve, girada 180° |
+| `base`, `alavanca` | espelhadas e sem simetria própria: são duas impressões, ou um STL espelhado no fatiador |
+| `haste` | comprimentos diferentes, 116,5 mm contra 148,5 mm, por causa do curso |
+| `guia_frontal` | geometrias diferentes |
+
+## Divisores de inlane e outlane
+
+[`divisores-inlane-outlane`](divisores-inlane-outlane/) tem as duas guias que separam o corredor de
+retorno do de perda. Cada uma é o desenho vetorial exportado do Illustrator (`.svg`) extrudado em
+18 mm, que é a altura de guia necessária para conter a bola. O `.scad` é curto de propósito: toda a
+forma está no `.svg` ao lado, e é lá que ela se altera.
+
+## Pé telescópico
+
+[`pe-telescopico-articulado`](pe-telescopico-articulado/) é o pé que sustenta e inclina o gabinete,
+projetado para imprimir sem suporte nenhum. O mesmo arquivo atende as duas posições: em `tipo_pe`,
+`"dianteiro"` ou `"traseiro"` já ajusta o comprimento das duas pernas, que é o que define a
+inclinação da mesa.
+
+| | dianteiro | traseiro |
+|---|---:|---:|
+| Perna externa | 70,0 mm | 160,0 mm |
+| Perna interna | 90,0 mm | 180,0 mm |
+
+Os STL dos dois estão em [`pe-telescopico-articulado/export`](pe-telescopico-articulado/export/).
 
 ## Drop target
 
@@ -57,11 +91,14 @@ SG90, micro-switch e cordão, para conferir o ciclo antes de repetir o conjunto 
 derruba o alvo, o micro-switch abre, o servo recolhe o braço e o cordão levanta o alvo de volta.
 O movimento roda em **View > Animate**.
 
-## Plunger handle
+## Lançador
 
-O diretório [`pinball-plunger`](pinball-plunger/README.md) tem o pegador do lançador. O corpo externo
-vem do STL de referência sem alteração; o interior foi refeito para a haste real de 6,1 mm e para um
-parafuso M4 × 10 que trava a haste.
+O diretório [`pinball-plunger`](pinball-plunger/README.md) tem as três peças do lançador: o pegador,
+o cilindro que fica para dentro da mesa e o alojamento parafusado na parede do gabinete.
+
+O pegador é a peça já impressa. O corpo externo vem do STL de referência sem alteração; o interior
+foi refeito para a haste real de 6,1 mm e para um parafuso M4 × 10 que trava a haste. O cilindro e o
+alojamento estão modelados e exportados, dimensionados para a mola e a parede do gabinete.
 
 O furo do parafuso é cônico, de 4,20 mm na entrada a 3,80 mm no fundo: o parafuso começa a descer
 solto e vai apertando conforme avança. Essa peça já foi impressa uma vez e as medidas atuais vieram
@@ -87,6 +124,3 @@ Confira as folgas na sua impressora antes de mandar o conjunto todo. Furo em FDM
 nominal, e foi exatamente isso que inutilizou a primeira impressão do plunger: o encaixe desenhado
 com 6,00 mm não aceitou uma haste de 6,10 mm. Meça uma peça de teste, compare com o nominal e ajuste
 o parâmetro de folga antes de gastar filamento na peça inteira.
-
-As medidas de eixo, espessura do playfield e curso dos mecanismos ainda precisam ser validadas no
-protótipo físico.
