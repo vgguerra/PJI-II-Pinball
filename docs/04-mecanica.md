@@ -13,7 +13,7 @@ cobra; o README daquela pasta é que traz as medidas, os modos de visualização
 |---|---|---|
 | Flipper | [`flipper`](../mecanica/modelos-3d/flipper/) | Versão 5, sete peças por lado, exportado e impresso |
 | Divisores de inlane e outlane | [`divisores-inlane-outlane`](../mecanica/modelos-3d/divisores-inlane-outlane/) | Extrudados do vetor, impressos e instalados |
-| Drop target | [`drop-target`](../mecanica/modelos-3d/drop-target/README.md) | Impresso, com simulação do ciclo e acionamento validado em bancada |
+| Drop target | [`drop-target`](../mecanica/modelos-3d/drop-target/README.md) | Impresso e montado sob o playfield, com o servo ligado à Raspberry Pi |
 | Lançador | [`pinball-plunger`](../mecanica/modelos-3d/pinball-plunger/README.md) | Pegador impresso; cilindro e alojamento modelados e exportados |
 | Pé telescópico do gabinete | [`pe-telescopico-articulado`](../mecanica/modelos-3d/pe-telescopico-articulado/) | Modelado e exportado, dianteiro e traseiro |
 | Bumpers, injetor e repositor | — | Ainda não modelados |

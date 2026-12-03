@@ -406,7 +406,7 @@ Para consulta durante a montagem.
 
 | Pino | Sinal | Função no projeto | | Pino | Sinal | Função no projeto |
 |---|---|---|---|---|---|---|
-| 1 | 3V3 | | | 2 | 5V | **Servo do drop target (bancada)** |
+| 1 | 3V3 | | | 2 | 5V | **Servo do drop target** |
 | 3 | GPIO2 | **SDA, I²C** | | 4 | 5V | |
 | 5 | GPIO3 | **SCL, I²C** | | 6 | GND | **Terra do servo** |
 | 7 | GPIO4 | **Entrada de sensor** | | 8 | GPIO14 | Livre (UART TX) |
