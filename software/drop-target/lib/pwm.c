@@ -132,7 +132,7 @@ int pwm_abre(Pwm *p, int chip_forcado, int canal, double graus_iniciais)
 
     /* Zerar o duty ANTES de mexer no período. O kernel recusa período menor
      * que o duty corrente, e o duty corrente é o que sobrou da última vez que
-     * alguém usou este canal — pode ter sido outro programa, ou um teste à
+     * alguém usou este canal: pode ter sido outro programa, ou um teste à
      * mão com período de 1 segundo. Sem isto, a escrita do período falha com
      * EINVAL e o programa morre sem ter feito nada. */
     snprintf(caminho, sizeof caminho, "%s/duty_cycle", p->caminho);

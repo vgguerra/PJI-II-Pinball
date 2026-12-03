@@ -74,12 +74,12 @@ plate_corner_radius = 6.0;
 //
 // O furo é PASSANTE, não roscado: o parafuso tem de atravessar a chapa solto
 // e morder só o MDF, porque é isso que puxa uma peça contra a outra. Furo
-// justo faz o contrário — ele rosqueia no plástico e as duas peças ficam
+// justo faz o contrário: ele rosqueia no plástico e as duas peças ficam
 // apenas encostadas. Por isso a folga, ainda mais em FDM, onde o furo sai
 // cerca de 0,04 mm menor que o nominal.
 //
 // Comprimento do parafuso: a chapa tem 5 mm e a parede do gabinete 15, então
-// 4,0 × 16 mm é o certo — pega 11 mm de MDF e não atravessa. Um 4 × 25 sairia
+// 4,0 × 16 mm é o certo: pega 11 mm de MDF e não atravessa. Um 4 × 25 sairia
 // 5 mm do outro lado, dentro do playfield. Faça furo-guia de 2,5 mm no MDF,
 // senão ele incha ou racha.
 plate_screw_nominal = 4.0;

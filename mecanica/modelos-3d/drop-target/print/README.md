@@ -1,4 +1,4 @@
-# Peças para impressão — drop target
+# Peças para impressão: drop target
 
 Esta pasta contém uma unidade de cada peça imprimível da referência original.
 Os arquivos estão em escala 1:1 e em milímetros.

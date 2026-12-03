@@ -24,7 +24,7 @@ target_scale = [1, 1, 1];
 servo_stick_scale = [1, 1, 1];
 
 // ---------------------------------------------------------------------------
-// Gaiola (cage.stl) — 40 × 85 × 47,5 mm
+// Gaiola (cage.stl), 40 × 85 × 47,5 mm
 // ---------------------------------------------------------------------------
 // Duas laterais idênticas em espessura, ligadas pela base e pela travessa
 // frontal. O alvo desliza no vão entre elas.
@@ -45,7 +45,7 @@ cage_bar_span = [-11, -1];     // travessa frontal em Y
 cage_bar_depth = [4, 8];       // travessa frontal em Z
 
 // ---------------------------------------------------------------------------
-// Alvo (target.stl) — 38,4 × 80 × 12,5 mm
+// Alvo (target.stl), 38,4 × 80 × 12,5 mm
 // ---------------------------------------------------------------------------
 target_width = 30;          // largura que desliza dentro da gaiola
 target_length = 80;         // comprimento total (Y de -50 a 30)
@@ -69,7 +69,7 @@ target_pin_x = [24, 29];
 target_pin_top_z = 12.5;
 
 // ---------------------------------------------------------------------------
-// Braço do servo (servo_stick.stl) — 12 × 64,8 × 4 mm
+// Braço do servo (servo_stick.stl), 12 × 64,8 × 4 mm
 // ---------------------------------------------------------------------------
 // O módulo já sai com o eixo do servo na origem.
 servo_stick_hub = [75, 0];      // centro do eixo nas coordenadas do STL

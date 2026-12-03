@@ -1,7 +1,7 @@
 /* Drop target automático: a chave acusa o alvo caído, e o servo o levanta.
  *
  * Ao iniciar ele arma o mecanismo: se o alvo estiver caído, levanta antes de
- * passar a escutar. Isso importa porque o gatilho é a borda — alvo parado em
+ * passar a escutar. Isso importa porque o gatilho é a borda: alvo parado em
  * baixo não gera borda nenhuma, e sem isso o jogo começaria com um alvo
  * morto, que nunca mais subiria.
  *
@@ -28,7 +28,7 @@
  * essa subida o evento. Para o arranjo oposto, --chave-solta-em-pe.
  *
  * O gatilho é a BORDA, não o nível, porque enquanto o alvo estiver caído a
- * linha fica parada no novo nível — isso é o estado normal de um alvo
+ * linha fica parada no novo nível: isso é o estado normal de um alvo
  * derrubado, não um evento novo.
  *
  * COMPILAR E RODAR
@@ -66,7 +66,7 @@ static long tempo_de_giro = 600;   /* dado ao servo para chegar no ângulo   */
 static long tempo_no_topo = 500;   /* alvo assentando no engate da gaiola   */
 static long espera_antes  = 2000;  /* da queda do alvo até o braço começar  */
 
-/* Linha da chave, em numeração BCM — a mesma que o kernel usa. BCM 23 é o
+/* Linha da chave, em numeração BCM, a mesma que o kernel usa. BCM 23 é o
  * furo físico 16. Está no banco de 16 entradas de sensores do projeto
  * (docs/05-pinout.md, seção 5.1), então não conflita com nada. */
 #define LINHA_CHAVE 23

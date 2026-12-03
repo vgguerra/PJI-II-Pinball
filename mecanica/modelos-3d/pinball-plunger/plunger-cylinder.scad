@@ -13,14 +13,14 @@
 //
 // Houve uma versão em que a mola entrava num furo fundo aqui dentro. Ela foi
 // abandonada: naquele arranjo a casa ficava curta (35 mm), mas não sobrava
-// onde pôr o anel — ele seria um aro de 14 mm em volta de um furo de 11.
+// onde pôr o anel: ele seria um aro de 14 mm em volta de um furo de 11.
 //
 // Unidades: mm. Z = 0 é a ponta do anel; o corpo começa logo atrás dele e
 // cresce no sentido do fundo, onde entra a cabeça da haste.
 //
 // Impressão: de pé, anel para cima, a face do rebaixo da cabeça na mesa. O
 // anel sai sem suporte nenhum. O rebaixo, aberto para baixo, pede suporte
-// dentro dele — é um teto anelar de 6,5 mm, e o suporte sai fácil porque o
+// dentro dele: é um teto anelar de 6,5 mm, e o suporte sai fácil porque o
 // bolso é largo e aberto.
 //
 $fn = 120;
@@ -40,7 +40,7 @@ edge_chamfer = 1.0;         // quebra as duas arestas: a de trás para a bola
 // ---------------------------------------------------------------------------
 // ATENÇÃO: você mencionou 0,5 cm, mas a medida de paquímetro que usamos no
 // pegador foi 6,1 mm, e foi ela que funcionou. Mantive 6,1 porque furo grande
-// demais se resolve com um calço, e furo pequeno demais joga a peça fora — foi
+// demais se resolve com um calço, e furo pequeno demais joga a peça fora. Foi
 // o que aconteceu na primeira impressão do pegador, feita com 6,00 para uma
 // haste de 6,10. Se a haste for mesmo 5,0, troque só esta linha.
 rod_diameter = 6.1;
@@ -63,7 +63,7 @@ spring_solid_length = 17.0;     // espiras encostadas
 
 // O anel é uma sobressalência e a mola entra DENTRO dele, não por cima. Com
 // furo de haste de 7 mm e mola de 9,5, não sobra parede para um pino que
-// coubesse no miolo da mola — por isso ele a abraça por fora.
+// coubesse no miolo da mola, por isso ele a abraça por fora.
 retainer_clearance = 1.5;       // folga para a ponta da mola entrar
 retainer_wall = 1.5;
 retainer_height = 2.0;

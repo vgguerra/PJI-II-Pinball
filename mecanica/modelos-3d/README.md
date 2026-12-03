@@ -31,7 +31,7 @@ ajusta junto as três medidas que mudam com a assimetria do gabinete:
 
 O arquivo abre na montagem, que roda em **View > Animate**. Para inspecionar ou exportar uma peça,
 altere `modo_visualizacao` para `"flipper"`, `"eixo"`, `"base"`, `"alavanca"`, `"haste"`,
-`"guia_frontal"` ou `"botao"` — as sete peças do mecanismo, cada uma isolada. O modo
+`"guia_frontal"` ou `"botao"`, as sete peças do mecanismo, cada uma isolada. O modo
 `"mesa_impressao"` deita cinco delas na posição de impressão, para fatiar de uma vez; a pá e o eixo
 ficam de fora porque pedem orientação própria.
 

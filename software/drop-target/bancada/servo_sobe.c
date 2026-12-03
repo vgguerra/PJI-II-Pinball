@@ -1,7 +1,7 @@
 /* Teste de bancada do servo do drop target, sem a chave de fim de curso.
  *
  * Faz o ciclo do braço: repouso, levanta o alvo, espera ele travar no engate
- * da gaiola, e volta ao repouso. A volta é obrigatória — braço levantado fica
+ * da gaiola, e volta ao repouso. A volta é obrigatória: braço levantado fica
  * no caminho e a bola não derruba o alvo de novo.
  *
  * Para o ciclo automático, disparado pela chave, use o drop_target.
@@ -11,7 +11,7 @@
  *     GND            (marrom)   ->  furo físico 6
  *     +5 V           (vermelho) ->  furo físico 2
  *
- * Precisa do overlay de PWM no config.txt e de sudo — ver o README.
+ * Precisa do overlay de PWM no config.txt e de sudo, ver o README.
  */
 
 #define _POSIX_C_SOURCE 200809L

@@ -244,7 +244,7 @@ A comunicação usa o `I2C1`, nos pinos físicos 3 e 5:
 O PCF8574 é um expansor de 8 bits em 16 pinos que converte essas duas linhas em oito pinos digitais
 quase bidirecionais. Foi escolhido porque a conta de I/O não fecha com os pinos da Pi: cada CI
 acrescenta 8 saídas consumindo só os dois fios que já existiam, dá para pôr até oito no mesmo
-barramento, ele é barato e o protocolo é trivial — um byte escrito define as oito saídas de uma vez.
+barramento, ele é barato e o protocolo é trivial: um byte escrito define as oito saídas de uma vez.
 
 > **Atenção.** No esquemático, os pinos de endereço A0, A1 e A2 dos três PCF8574 estão todos ligados
 > no mesmo nó, e esse nó vai ao terra. Os três respondem em `0x20` ao mesmo tempo, o que é um
@@ -375,7 +375,7 @@ solda em vez de oito.
 ## 2.9 Solenoides: o que falta projetar
 
 A solenoide é o atuador padrão do pinball: entrega um golpe forte e rápido em movimento linear, que
-é o que se precisa para arremessar a bola. São dez previstas — duas nos flippers, algumas nos
+é o que se precisa para arremessar a bola. São dez previstas: duas nos flippers, algumas nos
 bumpers e uma no injetor.
 
 No esquemático elas aparecem como símbolos genéricos sem modelo atribuído, ligadas **diretamente**
@@ -428,7 +428,7 @@ Para consulta durante a montagem.
 | 39 | GND | Terra | | 40 | GPIO21 | **Entrada de sensor** |
 
 GPIO18 aparece desenhado no símbolo da Raspberry Pi no esquemático, mas não está ligado a sensor
-algum e não faz parte do banco de entradas — foi por isso que o drop target pôde tomá-lo para o
+algum e não faz parte do banco de entradas. Foi por isso que o drop target pôde tomá-lo para o
 sinal do servo, já que é também um dos quatro pinos de PWM por hardware da Pi 4.
 
 A UART (pinos 8 e 10) e o SPI ficam livres: a UART é o caminho natural para a comunicação com o

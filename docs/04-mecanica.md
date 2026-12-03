@@ -16,7 +16,7 @@ cobra; o README daquela pasta é que traz as medidas, os modos de visualização
 | Drop target | [`drop-target`](../mecanica/modelos-3d/drop-target/README.md) | Impresso e montado sob o playfield, com o servo ligado à Raspberry Pi |
 | Lançador | [`pinball-plunger`](../mecanica/modelos-3d/pinball-plunger/README.md) | Pegador impresso; cilindro e alojamento modelados e exportados |
 | Pé telescópico do gabinete | [`pe-telescopico-articulado`](../mecanica/modelos-3d/pe-telescopico-articulado/) | Modelado e exportado, dianteiro e traseiro |
-| Bumpers, injetor e repositor | — | Ainda não modelados |
+| Bumpers, injetor e repositor | | Ainda não modelados |
 
 O gabinete mede 45 × 90 cm e o playfield já está decorado, com a arte montada em camadas de MDF
 recortadas.

@@ -5,7 +5,7 @@
 ## 3.1 O que roda hoje
 
 Um único mecanismo tem software próprio: o drop target. Ele vive em
-[`software/drop-target`](../software/drop-target/README.md) e faz o ciclo completo — a bola derruba
+[`software/drop-target`](../software/drop-target/README.md) e faz o ciclo completo: a bola derruba
 o alvo, a chave de fim de curso acusa a queda, o servo levanta o alvo de volta.
 
 ```
@@ -37,7 +37,7 @@ ativo em `/sys/class/pwm` e o pulso sai estável, independente da carga do Linux
 
 A mesma ideia vale para a entrada: em vez de varrer a linha da chave num laço, o programa pede ao
 kernel um *debounce* de 20 ms na própria linha e espera a borda. Se o driver não aceitar o pedido,
-ele repete a configuração sem isso e cai para um filtro equivalente em software — e diz qual dos
+ele repete a configuração sem isso e cai para um filtro equivalente em software, e diz qual dos
 dois ficou em uso.
 
 Esse é o padrão a seguir para as outras nove chaves do projeto. Ver

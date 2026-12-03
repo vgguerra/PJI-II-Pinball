@@ -86,7 +86,7 @@ A partida é fácil e o esforço só aparece no fim, quando já falta pouco: é 
 de ponta a ponta, que exigia força máxima logo no primeiro giro e espanava a cabeça. E, diferente do
 furo reto de 4,0 mm, aqui existe aperto de verdade nas últimas voltas.
 
-O aperto final é leve — 0,10 mm no raio é cerca de um quarto da profundidade do filete de um M4.
+O aperto final é leve: 0,10 mm no raio é cerca de um quarto da profundidade do filete de um M4.
 Segura o parafuso no lugar e gera alguma pressão, mas não é o mesmo que uma rosca cheia. Se quiser
 mais mordida, baixe `screw_end_diameter` para 3,6 ou 3,5; a entrada continua fácil do mesmo jeito,
 porque quem manda na partida é `screw_entry_diameter`.
@@ -110,7 +110,7 @@ sem cabeça, o assento serve só de guia.
 Serve qualquer **M4 × 10 mm**, de preferência com cabeça, que é bem mais fácil de rosquear no
 plástico do que um sem cabeça:
 
-- cabeça panela Phillips, avulso, na [Casa do Resistor](https://www.casadoresistor.com.br/parafuso-m4x10-cabeca-panela-philips) — cerca de R$ 0,42 a unidade;
+- cabeça panela Phillips, avulso, na [Casa do Resistor](https://www.casadoresistor.com.br/parafuso-m4x10-cabeca-panela-philips), cerca de R$ 0,42 a unidade;
 - o mesmo parafuso em pacote de 50 ou 100 peças na [Leroy Merlin](https://www.leroymerlin.com.br/50-pc-parafuso-maquina-cabeca-panela-phillips-m4-4mm-x-10mm_1570865961) e no [Mercado Livre](https://produto.mercadolivre.com.br/MLB-1543465019-parafuso-maquina-cabeca-panela-phillips-m4-x-10mm-100-pecas-_JM);
 - se preferir que nada fique para fora, [Allen sem cabeça M4 × 10 de ponta cônica](https://www.mercadolivre.com.br/parafuso-allen-sem-cabeca-m4-x-10--100-pecas--aco-129/up/MLBU747480122): a ponta crava na haste e segura melhor, mas exige chave allen de 2 mm e mais força para entrar.
 
@@ -126,7 +126,7 @@ cada uma ter sido descartada:
 | 3,50 mm reto | força máxima logo no primeiro giro, risco de espanar a cabeça |
 | 4,30 → 3,50 mm em dois degraus | resolvia o esforço, mas o degrau não era desejado |
 | 4,00 mm reto | entra fácil, mas não gera aperto nenhum |
-| **4,20 → 3,80 mm cônico** | partida livre e aperto progressivo — é o que está no arquivo |
+| **4,20 → 3,80 mm cônico** | partida livre e aperto progressivo, é o que está no arquivo |
 
 Se um dia o aperto do cone não bastar, o caminho mais firme é insert térmico M4: troque
 `screw_entry_diameter` e `screw_end_diameter` por um furo reto de 5,6 mm, que cabe nos 7,78 mm de
@@ -153,5 +153,5 @@ A renderização leva uns 15 s porque a malha importada tem 22.922 triângulos.
 
 O furo do parafuso é impresso deitado nessa orientação e sai com a leve deformação típica de furo
 horizontal em FDM. Medindo a primeira impressão, a máquina fechou só 0,04 mm em relação ao nominal,
-então o cone deve sair em torno de 4,16 na entrada e 3,76 no fundo — a partida continua folgada e o
+então o cone deve sair em torno de 4,16 na entrada e 3,76 no fundo: a partida continua folgada e o
 aperto final fica um pouco maior que o desenhado.

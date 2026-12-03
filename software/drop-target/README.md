@@ -1,4 +1,4 @@
-# Drop target — software
+# Drop target: software
 
 Acionamento do drop target na Raspberry Pi. A bola derruba o alvo, a chave de fim de curso acusa a
 queda, e o servo levanta o alvo de volta.
@@ -27,7 +27,7 @@ pares na outra.
 
 | Fio do SG90 | Vai para | Pino físico |
 |---|---|---|
-| Vermelho (+5 V) | 5 V — **ver abaixo** | **2** |
+| Vermelho (+5 V) | 5 V, **ver abaixo** | **2** |
 | Marrom / preto (GND) | GND | **6** |
 | Laranja / amarelo (sinal) | GPIO18 (BCM) | **12** |
 
@@ -45,19 +45,19 @@ pares na outra.
 
 Contando da ponta da fileira par, são o **1º, o 3º e o 6º** furo.
 
-- **Sinal no 12.** É obrigatório. Os pinos de PWM por hardware são BCM 12, 13, 18 e 19 — furos 32,
-  33, 12 e 35 — e o 12 é o único perto dos 5 V.
+- **Sinal no 12.** É obrigatório. Os pinos de PWM por hardware são BCM 12, 13, 18 e 19 (furos 32,
+  33, 12 e 35), e o 12 é o único perto dos 5 V.
 - **5 V no 2 e terra no 6.** Aqui a escolha é livre: todos os pinos de 5 V do header são o mesmo
   trilho, e todos os de terra são o mesmo plano. O 2 e o 6 foram escolhidos por serem fáceis de
   contar, não por diferença elétrica. O 4 serve de 5 V igual, e o 14 de terra igual.
 
 GPIO18 foi escolhido por dois motivos: é PWM por hardware na Pi 4, e já aparece no esquemático do
-projeto sem função atribuída — não está no banco de 16 entradas de sensores
+projeto sem função atribuída; não está no banco de 16 entradas de sensores
 ([`eletronica-2025-2/02-hardware.md`](../../eletronica-2025-2/02-hardware.md), seção 2.5).
 
 **Confira a ordem dos fios antes de energizar.** No SG90 original é marrom / vermelho / laranja, com
 o vermelho no meio. Em clone pode vir preto / vermelho / amarelo. Se o vermelho não estiver no meio,
-pare: 5 V no pino de sinal queima o servo. E o vermelho vai no pino 2, não no 1 — o pino 1 é 3,3 V, e
+pare: 5 V no pino de sinal queima o servo. E o vermelho vai no pino 2, não no 1: o pino 1 é 3,3 V, e
 aí o servo gira torto e você culpa o código.
 
 **Não encoste nos pinos 3 e 5** (I²C dos PCF8574, por onde os solenoides são comandados) nem nos
@@ -67,7 +67,7 @@ aí o servo gira torto e você culpa o código.
 
 O SG90 puxa ~250 mA girando e passa de 700 mA se travar. Esse pico derruba o trilho de 5 V e a
 Raspberry reinicia. **No pinball montado, alimente o servo pelos 5 V externos** (BAT2, o mesmo
-trilho dos L293D) e ligue os terras em comum — sem terra comum o servo não enxerga o sinal.
+trilho dos L293D) e ligue os terras em comum: sem terra comum o servo não enxerga o sinal.
 
 Para um teste de bancada com um servo só, o pino 5 V da própria Pi costuma aguentar.
 
@@ -78,7 +78,7 @@ Para um teste de bancada com um servo só, o pino 5 V da própria Pi costuma agu
 | Um deles | GND | **14** |
 | O outro | BCM23 | **16** |
 
-**Tanto faz qual vai em qual** — chave é contato puro, não tem polaridade. Os dois furos são
+**Tanto faz qual vai em qual**: chave é contato puro, não tem polaridade. Os dois furos são
 vizinhos, na mesma fileira dos pares, e não colidem com os três do servo (2, 6 e 12).
 
 **Não precisa de resistor.** O programa liga o *pull-up interno* da Raspberry.
@@ -99,7 +99,7 @@ O gatilho é a **borda**, não o nível: enquanto o alvo estiver caído a linha 
 nível, e isso é o estado normal de um alvo derrubado, não um evento novo.
 
 Ao iniciar, o programa lê a linha e diz em que nível ela está. Se não casar com o arranjo
-configurado, ele avisa e diz qual opção usar — então não é preciso adivinhar.
+configurado, ele avisa e diz qual opção usar, então não é preciso adivinhar.
 
 BCM23 está no banco de 16 entradas de sensores do projeto
 ([`eletronica-2025-2/02-hardware.md`](../../eletronica-2025-2/02-hardware.md), seção 2.5), então é um pino já previsto para isso.
@@ -111,7 +111,7 @@ assentar. Sem filtro, uma única queda do alvo vira três ou quatro eventos, e o
 vezes seguidas.
 
 O programa pede ao kernel um *debounce* de 20 ms na própria linha. Se o driver não suportar, ele
-repete o pedido sem isso e usa um filtro em software equivalente — e diz qual dos dois ficou em uso.
+repete o pedido sem isso e usa um filtro em software equivalente, e diz qual dos dois ficou em uso.
 O filtro em software roda sempre de qualquer forma, porque a mesa treme e o alvo pode bater duas
 vezes no engate.
 
@@ -127,7 +127,7 @@ Em `/boot/firmware/config.txt`:
 dtoverlay=pwm,pin=18,func=2
 ```
 
-`pin=18` é BCM 18, o mesmo furo físico 12 — **não mexa no fio**. `func=2` é a função alternativa
+`pin=18` é BCM 18, o mesmo furo físico 12. **Não mexa no fio**. `func=2` é a função alternativa
 que liga o GPIO18 ao bloco PWM0. O `[all]` garante que a linha vale para qualquer modelo de placa:
 o `config.txt` é dividido em seções condicionais, e uma linha solta no fim do arquivo pode cair
 numa seção de outro modelo e simplesmente não se aplicar.
@@ -148,7 +148,7 @@ conflito.
 
 Tutoriais antigos mandam `sudo apt install pigpio`. O `apt` vai responder `Package 'pigpio' has no
 installation candidate`, e **não tem conserto**: o pacote saiu do Raspberry Pi OS a partir do
-Trixie, porque o Debian o removeu em 2025 — projeto abandonado pelo autor e incompatível com a
+Trixie, porque o Debian o removeu em 2025: projeto abandonado pelo autor e incompatível com a
 Pi 5. Este programa não usa biblioteca nenhuma de GPIO, então nada disso faz falta.
 
 ## Compilar e rodar
@@ -222,7 +222,7 @@ fica no caminho do alvo, e a bola não consegue derrubá-lo de novo.
 
 Os dois mandam o **mesmo pulso** para o mesmo ângulo, pela mesma função. O que muda é o **tempo**:
 no `--calibra` o braço vai ao ângulo e **fica** enquanto você olha; no jogo ele segura 500 ms e
-volta. Se o alvo não travar no engate nesse meio tempo, ele cai de volta assim que o braço sai — e
+volta. Se o alvo não travar no engate nesse meio tempo, ele cai de volta assim que o braço sai, e
 dá a impressão de que não subiu.
 
 Para comparar os dois lado a lado, sem depender da chave:
@@ -242,7 +242,7 @@ sudo ./drop_target --giro 900              # da mais tempo ao servo chegar
 sudo ./drop_target --espera 3000           # espera mais da queda ate comecar
 ```
 
-**Se o alvo cai de volta logo depois de levantar, é `--topo` que precisa aumentar** — não o ângulo.
+**Se o alvo cai de volta logo depois de levantar, é `--topo` que precisa aumentar**, não o ângulo.
 Ache o valor que funciona e fixe em `tempo_no_topo`, no alto do [`drop_target.c`](drop_target.c).
 
 ## Ângulos
@@ -273,19 +273,19 @@ fez o número bater com o desenho.
 Duas consequências:
 
 - **A geometria do braço na simulação está certa.** Não precisa ser revista antes de repetir o
-  conjunto — era uma pendência aberta e está fechada.
+  conjunto: era uma pendência aberta e está fechada.
 - **Nos outros dois conjuntos, curso muito diferente de 75° não é peculiaridade do servo.** É
   corneta no dente errado, e o conserto é reassentá-la, não compensar no software. O programa avisa
   quando o curso foge mais de 15° disso.
 
 ### Reassentar a corneta
 
-O eixo é estriado, com cerca de 20 dentes, uns 17° cada. **Nunca gire o eixo com a mão** — ligado
+O eixo é estriado, com cerca de 20 dentes, uns 17° cada. **Nunca gire o eixo com a mão**: ligado
 você luta contra o motor, desligado você descasca o redutor. O que se move é a corneta.
 
 1. Deixe o servo segurando o ângulo de repouso: `sudo ./bancada/servo_sobe --angulo 62 --segura`
 2. Com ele segurando, tire o parafuso central e puxe a corneta **reto para cima**, sem alavanca.
-3. Recoloque na posição física de repouso — logo abaixo do alvo caído, sem encostar.
+3. Recoloque na posição física de repouso, logo abaixo do alvo caído, sem encostar.
 4. Aperte, `Ctrl+C`, e recalibre com `--calibra` para confirmar.
 
 Com o servo travado no ângulo, o que você está escolhendo é o que aquele ângulo significa
@@ -309,14 +309,14 @@ Com o alvo montado na gaiola:
 2. Vá digitando números até ele ficar **logo abaixo do alvo caído**, sem encostar. É o **repouso**.
 3. Suba até o **alvo levantar por completo**. É o **levanta**.
 4. Teste o par: `sudo ./bancada/servo_sobe --repouso X --levanta Y`.
-5. Fixe em `ANGULO_REPOUSO` e `ANGULO_LEVANTA` nos **dois** arquivos —
-   [`drop_target.c`](drop_target.c) e [`bancada/servo_sobe.c`](bancada/servo_sobe.c) — e rode
+5. Fixe em `ANGULO_REPOUSO` e `ANGULO_LEVANTA` nos **dois** arquivos,
+   [`drop_target.c`](drop_target.c) e [`bancada/servo_sobe.c`](bancada/servo_sobe.c), e rode
    `make`.
 
 Os dois são independentes: o levanta pode ser **menor** que o repouso, se a corneta ficou apontando
 para o outro lado.
 
-O programa imprime o curso resultante e avisa se ele fugir muito dos 75° medidos. Não impede nada —
+O programa imprime o curso resultante e avisa se ele fugir muito dos 75° medidos. Não impede nada:
 é para pegar corneta encaixada no dente errado do eixo estriado, que é estriado e só aceita poucas
 posições. Nesse caso remontar um dente é melhor que compensar no software, porque o curso errado
 custa torque justamente no fim, onde o alvo é mais pesado de levantar.

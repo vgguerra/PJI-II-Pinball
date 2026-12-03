@@ -1,7 +1,7 @@
 /* Acionamento de servo pelo PWM de hardware do SoC, via /sys/class/pwm.
  *
  * Sem biblioteca externa: o kernel expõe o bloco PWM como arquivos, e isso
- * aqui só escreve neles. Precisa do overlay no config.txt e de root — ver o
+ * aqui só escreve neles. Precisa do overlay no config.txt e de root, ver o
  * README desta pasta.
  */
 #ifndef PWM_H
