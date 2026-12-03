@@ -42,7 +42,11 @@ Os dois flippers estão montados no fim da mesa, com os divisores de inlane e ou
 lado de cada um, e a mesa já está inclinada sobre a rampa de madeira, com a bola em jogo. É a
 primeira vez que o caminho da bola até o dreno existe de verdade.
 
-Continua sem nenhuma eletrônica instalada: nenhum sensor, solenoide, LED, fio, conector ou placa.
+![Os flippers sendo acionados com a bola em jogo](docs/assets/pinball-em-funcionamento.gif)
+
+Os flippers rebatendo a bola. O acionamento é mecânico, pelo botão e pela haste de cada lado, que
+fazem parte do próprio mecanismo impresso — continua sem nenhuma eletrônica instalada: nenhum
+sensor, solenoide, LED, fio, conector ou placa.
 
 Vale destacar também um erro no esquemático: os três expansores PCF8574 estão com os pinos de
 endereço interligados e aterrados, o que os coloca todos em `0x20`. É daí que vêm as falhas
