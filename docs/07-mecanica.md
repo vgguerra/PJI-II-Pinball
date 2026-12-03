@@ -3,11 +3,11 @@
 # 07. Mecânica
 
 O histórico deste documento vem do relatório da etapa anterior,
-[`Projeto_Integrador_II___Pinball.pdf`](../upstream/pinball/Projeto_Integrador_II___Pinball.pdf).
+`Projeto_Integrador_II___Pinball.pdf`.
 O novo modelo paramétrico do mecanismo do flipper está versionado em
 [`mecanica/modelos-3d`](../mecanica/modelos-3d/README.md). Os arquivos usados para fabricar as demais
 peças originais ainda não foram recuperados, conforme registrado em
-[P11](09-pendencias-e-roadmap.md).
+[P11](../eletronica-2025-2/07-pendencias-e-roadmap.md#p11-arquivos-3d-originais-não-recuperados).
 
 ## 7.1 Processo de projeto
 
@@ -104,8 +104,3 @@ remontar depois, e resolve dúvidas que nenhum desenho responde.
 
 Medir e anotar a inclinação final da mesa. Ela afeta diretamente a jogabilidade e, se a mesa precisar
 ser desmontada, é a primeira coisa que se perde.
-
----
-
-Anterior: [06. Software](06-software.md) ·
-Próximo: [08. Simulação no Proteus](08-simulacao-proteus.md)

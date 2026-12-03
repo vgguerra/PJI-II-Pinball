@@ -1,4 +1,4 @@
-[Voltar ao índice](../README.md)
+[Voltar ao índice](README.md)
 
 # 05. Pinagem e mapa de I/O
 
@@ -80,7 +80,7 @@ multímetro na montagem física:
 | CF10 | Fim de curso | a confirmar | a definir |
 
 Preencher esta tabela é uma das primeiras tarefas de quem continuar o projeto, e o procedimento
-está descrito em [09. Pendências, item P7](09-pendencias-e-roadmap.md).
+está descrito em [07. Pendências, item P7](07-pendencias-e-roadmap.md).
 
 ## 5.3 Raspberry Pi, barramento I²C
 
@@ -134,7 +134,7 @@ O endereço `0x27` corresponde a A0, A1 e A2 todos em nível alto, o oposto do q
 desenha. Já o código de teste do relatório e o firmware da simulação usam `0x20`.
 
 Ou seja, há três fontes divergindo entre si. A correção proposta está em
-[09. Pendências, item P1](09-pendencias-e-roadmap.md), e a atribuição recomendada é:
+[07. Pendências, item P1](07-pendencias-e-roadmap.md), e a atribuição recomendada é:
 
 | CI | A2 | A1 | A0 | Endereço | Função |
 |---|---|---|---|---|---|
@@ -225,7 +225,7 @@ Todos os resistores R1 a R12 são de 180 ohms, e todos os LEDs D1 a D12 são ver
 
 Sobre os pinos de habilitação: no esquemático eles estão ligados a atuadores de estado lógico do
 Proteus, que servem para alternar o sinal manualmente durante a simulação. No hardware real esses
-pinos precisam de uma origem definida. Ver [P3](09-pendencias-e-roadmap.md).
+pinos precisam de uma origem definida. Ver [P3](07-pendencias-e-roadmap.md).
 
 ## 5.8 Alimentação
 
@@ -238,7 +238,7 @@ pinos precisam de uma origem definida. Ver [P3](09-pendencias-e-roadmap.md).
 Todas as referências de terra são comuns, conforme o barramento de terra do esquemático.
 
 Não há fonte prevista para as solenoides, que é uma lacuna do projeto. Ver
-[P2](09-pendencias-e-roadmap.md).
+[P2](07-pendencias-e-roadmap.md).
 
 ## 5.9 Redes resistivas
 

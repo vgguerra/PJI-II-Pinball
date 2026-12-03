@@ -1,4 +1,4 @@
-[Voltar ao índice](../README.md)
+[Voltar ao índice](README.md)
 
 # 01. Visão geral
 
@@ -20,14 +20,14 @@ mecanismos móveis).
 A equipe anterior, duas pessoas ao longo de um semestre, entregou quatro frentes.
 
 O projeto mecânico inclui a modelagem 3D da mesa e dos obstáculos, com peças já impressas: bumpers,
-flippers, injetor de bolas e repositor. Detalhes em [07. Mecânica](07-mecanica.md).
+flippers, injetor de bolas e repositor. Detalhes em [Mecânica](../docs/07-mecanica.md).
 
 O projeto eletrônico é um esquemático completo feito no Proteus, com Raspberry Pi 4, três expansores
 PCF8574, três drivers L293D, sensores e atuadores. Detalhes em
 [02. Arquitetura de hardware](02-arquitetura-hardware.md).
 
 A simulação validou a comunicação I²C entre a Raspberry Pi e o PCF8574 dentro do Proteus, antes da
-montagem física. Detalhes em [08. Simulação no Proteus](08-simulacao-proteus.md).
+montagem física. 
 
 Os drivers de software são duas classes Python, `Raspberry` e `Pcf8574`, que abstraem o acesso a
 GPIO e I²C. Detalhes em [06. Software](06-software.md).
@@ -98,7 +98,7 @@ solenoides. O L293D resolve isso funcionando como estágio de potência.
 **Migração planejada para RTOS em ESP32.** Python rodando sobre Linux não garante o determinismo
 temporal que os flippers exigem. A conclusão da etapa anterior foi que a Pi deve cuidar da lógica
 de alto nível e um microcontrolador com RTOS deve cuidar do tempo real. Ver
-[09. Pendências e roadmap](09-pendencias-e-roadmap.md).
+[07. Pendências e roadmap](07-pendencias-e-roadmap.md).
 
 ## 1.5 Glossário
 

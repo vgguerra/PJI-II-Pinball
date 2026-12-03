@@ -1,11 +1,11 @@
-[Voltar ao índice](../README.md)
+[Voltar ao índice](README.md)
 
 # 02. Arquitetura de hardware
 
 ## 2.1 Esquemático completo
 
 O esquemático original está no projeto Proteus `hardware/diagrama-pinball.pdsprj` do repositório
-anterior (acessível por [`upstream/pinball`](../upstream/pinball)). A figura abaixo é a exportação
+anterior da equipe de 2025/2. A figura abaixo é a exportação
 que acompanha aquele repositório.
 
 ![Esquemático completo do pinball](assets/diagrama-completo.png)
@@ -96,13 +96,13 @@ configurado nos pinos de seleção A0, A1 e A2 de cada CI.
 > **Atenção.** No esquemático, os pinos A0, A1 e A2 dos três PCF8574 estão todos ligados no mesmo
 > nó, e esse nó vai ao terra. Isso faz com que os três CIs respondam no endereço `0x20`
 > simultaneamente, o que é um conflito de barramento. O diagnóstico completo e a correção estão em
-> [09. Pendências, item P1](09-pendencias-e-roadmap.md). Trate as atribuições de U1, U2 e U3 nesta
+> [07. Pendências, item P1](07-pendencias-e-roadmap.md). Trate as atribuições de U1, U2 e U3 nesta
 > documentação como a intenção do projeto, não como algo que funcione da forma como está desenhado.
 
 O esquemático também não mostra resistores de pull-up externos em SDA e SCL. Na prática a Raspberry
 Pi tem pull-ups de 1,8k internos nesses dois pinos, o que costuma ser suficiente para trechos
 curtos. Como o cabeamento dentro de uma mesa de pinball é longo e passa perto de solenoides, isso
-merece verificação. Ver [P5](09-pendencias-e-roadmap.md).
+merece verificação. Ver [P5](07-pendencias-e-roadmap.md).
 
 ## 2.5 Alimentação
 
@@ -119,12 +119,12 @@ não são tolerantes a 5 V. Puxar uma entrada para 5 V danificaria o SoC.
 
 Já os PCF8574 estão em 5 V, o que cria uma questão de compatibilidade de níveis no barramento I²C
 que precisa ser resolvida antes da montagem. Está registrado em
-[P4](09-pendencias-e-roadmap.md).
+[P4](07-pendencias-e-roadmap.md).
 
 Uma observação sobre dimensionamento: o esquemático não contempla a fonte das solenoides. Solenoides
 de pinball tipicamente operam entre 24 V e 48 V e consomem alguns ampères em pulsos curtos. Isso
 demanda uma fonte separada, e o estágio de acionamento precisa ser compatível com essa tensão.
-Está registrado em [P2](09-pendencias-e-roadmap.md).
+Está registrado em [P2](07-pendencias-e-roadmap.md).
 
 ## 2.6 Caminho de sinal, entrada
 
@@ -197,7 +197,7 @@ firma o nível alto e melhora o tempo de subida.
 Vale notar que os sensores CF01 a CF08 não têm rede de pull-up externa no esquemático. Eles dependem
 do pull-up interno da Raspberry Pi, que o código de fato habilita com `GPIO.PUD_UP`. Funciona, mas
 o pull-up interno é da ordem de 50 kΩ, bem mais fraco que os 10 kΩ usados nos outros sensores, o que
-os torna mais suscetíveis a ruído captado no cabeamento. Ver [P6](09-pendencias-e-roadmap.md).
+os torna mais suscetíveis a ruído captado no cabeamento. Ver [P6](07-pendencias-e-roadmap.md).
 
 ## 2.9 Recortes do esquemático
 
@@ -230,7 +230,7 @@ um LED.
 Note os blocos com o valor `0` ligados a EN1 e EN2: são atuadores de estado lógico do Proteus,
 usados para alternar o sinal manualmente durante a simulação. No hardware real esses pinos de
 habilitação precisam de uma origem definida, seja uma saída de expansor ou uma amarração fixa em
-nível alto. Ver [P3](09-pendencias-e-roadmap.md).
+nível alto. Ver [P3](07-pendencias-e-roadmap.md).
 
 ---
 

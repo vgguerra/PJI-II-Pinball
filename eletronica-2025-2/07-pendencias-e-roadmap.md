@@ -1,12 +1,12 @@
-[Voltar ao índice](../README.md)
+[Voltar ao índice](README.md)
 
-# 09. Pendências e roadmap
+# 07. Pendências e roadmap
 
 Este documento lista o que está errado, o que está faltando e em que ordem atacar. Os itens vêm de
 três fontes: problemas relatados pela equipe anterior no relatório final, divergências encontradas ao
 comparar o esquemático com o código, e lacunas de projeto identificadas na revisão.
 
-## 9.1 Resumo por prioridade
+## 7.1 Resumo por prioridade
 
 | Item | Assunto | Gravidade |
 |---|---|---|
@@ -359,7 +359,7 @@ Falta um método de leitura na classe `Pcf8574`, e um método para escrever os o
 O arquivo `src/components/inductive_sensor.py` está vazio no repositório e deve ser implementado ou
 removido.
 
-## 9.2 Ordem de trabalho sugerida
+## 7.2 Ordem de trabalho sugerida
 
 A sequência abaixo respeita as dependências entre as tarefas: cada etapa depende do que vem antes.
 
@@ -400,7 +400,7 @@ tempo de pulso.
 A lógica do jogo vem depois porque depende de todo o hardware responder de forma confiável. Escrever
 máquina de estados contra hardware instável gera depuração no lugar errado.
 
-## 9.3 Sobre a migração para ESP32 com RTOS
+## 7.3 Sobre a migração para ESP32 com RTOS
 
 A conclusão da etapa anterior foi que a arquitetura ideal usa a Raspberry Pi para alto nível e um
 ESP32 com RTOS para o tempo real. A recomendação é sólida, com uma ressalva de sequenciamento.
@@ -420,4 +420,4 @@ não são usados por nada no projeto atual.
 
 ---
 
-Anterior: [08. Simulação no Proteus](08-simulacao-proteus.md)
+Anterior: [06. Software](06-software.md)

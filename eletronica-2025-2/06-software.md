@@ -1,10 +1,10 @@
-[Voltar ao índice](../README.md)
+[Voltar ao índice](README.md)
 
 # 06. Software
 
 ## 6.1 Estrutura atual
 
-O código da etapa anterior está em [`upstream/pinball/src`](../upstream/pinball/src) e é enxuto:
+O código da etapa anterior está em `src`, no repositório da equipe anterior e é enxuto:
 
 ```
 src/
@@ -28,7 +28,7 @@ além disso está vazio. As dependências reais do código são `RPi.GPIO` e `sm
 
 ## 6.2 Classe Pcf8574
 
-Arquivo: [`upstream/pinball/src/components/Pcf8574.py`](../upstream/pinball/src/components/Pcf8574.py)
+Arquivo: `src/components/Pcf8574.py`, no repositório da equipe anterior
 
 Encapsula o acesso a um expansor no barramento I²C.
 
@@ -125,7 +125,7 @@ class Pcf8574:
 
 ## 6.3 Classe Raspberry
 
-Arquivo: [`upstream/pinball/src/components/Raspberry.py`](../upstream/pinball/src/components/Raspberry.py)
+Arquivo: `src/components/Raspberry.py`, no repositório da equipe anterior
 
 Cuida dos GPIOs e mantém a lista de expansores conectados.
 
@@ -196,7 +196,7 @@ estado após o programa terminar, e a biblioteca emite avisos na execução segu
 
 ## 6.4 O main atual
 
-Arquivo: [`upstream/pinball/src/main.py`](../upstream/pinball/src/main.py)
+Arquivo: `src/main.py`, no repositório da equipe anterior
 
 ```python
 from components.Raspberry import Raspberry
@@ -272,7 +272,7 @@ i2cdetect -y 1
 
 A saída mostra os endereços encontrados. Com os três expansores corretamente endereçados, devem
 aparecer `20`, `21` e `22`. Com o esquemático como está, aparecerá apenas `20`, e é assim que se
-confirma na prática o problema descrito em [P1](09-pendencias-e-roadmap.md).
+confirma na prática o problema descrito em [P1](07-pendencias-e-roadmap.md).
 
 Instalando as dependências:
 
@@ -367,7 +367,7 @@ def pulsa_solenoide(pcf, pino):
 ```
 
 Ainda assim, esse `time.sleep` pode ser esticado pelo escalonador, e é por isso que a proteção em
-hardware descrita em [P2](09-pendencias-e-roadmap.md) continua sendo necessária.
+hardware descrita em [P2](07-pendencias-e-roadmap.md) continua sendo necessária.
 
 ## 6.7 Estrutura de código sugerida
 
@@ -423,4 +423,4 @@ como `flipper_esquerdo` em vez de `GPIO5`.
 
 ---
 
-Anterior: [05. Pinagem e mapa de I/O](05-pinout.md) · Próximo: [07. Mecânica](07-mecanica.md)
+Anterior: [05. Pinagem e mapa de I/O](05-pinout.md) · Próximo: [07. Pendências e roadmap](07-pendencias-e-roadmap.md)

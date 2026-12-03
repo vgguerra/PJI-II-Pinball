@@ -53,7 +53,7 @@ Contando da ponta da fileira par, são o **1º, o 3º e o 6º** furo.
 
 GPIO18 foi escolhido por dois motivos: é PWM por hardware na Pi 4, e já aparece no esquemático do
 projeto sem função atribuída — não está no banco de 16 entradas de sensores
-([`docs/05-pinout.md`](../../docs/05-pinout.md), seção 5.1).
+([`eletronica-2025-2/05-pinout.md`](../../eletronica-2025-2/05-pinout.md), seção 5.1).
 
 **Confira a ordem dos fios antes de energizar.** No SG90 original é marrom / vermelho / laranja, com
 o vermelho no meio. Em clone pode vir preto / vermelho / amarelo. Se o vermelho não estiver no meio,
@@ -102,7 +102,7 @@ Ao iniciar, o programa lê a linha e diz em que nível ela está. Se não casar 
 configurado, ele avisa e diz qual opção usar — então não é preciso adivinhar.
 
 BCM23 está no banco de 16 entradas de sensores do projeto
-([`docs/05-pinout.md`](../../docs/05-pinout.md), seção 5.1), então é um pino já previsto para isso.
+([`eletronica-2025-2/05-pinout.md`](../../eletronica-2025-2/05-pinout.md), seção 5.1), então é um pino já previsto para isso.
 
 ### Repique
 

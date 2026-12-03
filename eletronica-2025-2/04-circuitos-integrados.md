@@ -1,4 +1,4 @@
-[Voltar ao índice](../README.md)
+[Voltar ao índice](README.md)
 
 # 04. Circuitos integrados
 
@@ -87,7 +87,7 @@ alimentação. Esses pinos não devem ficar flutuando.
 
 > **Este é o ponto do bug do projeto.** No esquemático, A0, A1 e A2 dos três CIs estão no mesmo nó,
 > aterrado, o que coloca U1, U2 e U3 todos em `0x20`. Ver
-> [09. Pendências, item P1](09-pendencias-e-roadmap.md).
+> [07. Pendências, item P1](07-pendencias-e-roadmap.md).
 
 ### Protocolo de comunicação
 

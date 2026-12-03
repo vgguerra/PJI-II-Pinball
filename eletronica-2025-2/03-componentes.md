@@ -1,4 +1,4 @@
-[Voltar ao índice](../README.md)
+[Voltar ao índice](README.md)
 
 # 03. Componentes
 
@@ -153,7 +153,7 @@ Essa é uma divergência importante entre a intenção documentada e o circuito 
 ser resolvida antes de qualquer montagem. Vale registrar também que o L293D não é adequado para
 solenoides de pinball: 600 mA por canal fica muito abaixo dos vários ampères que uma solenoide de
 flipper exige, e a tensão máxima de 36 V limita as opções de fonte. Ver
-[P2](09-pendencias-e-roadmap.md).
+[P2](07-pendencias-e-roadmap.md).
 
 ### Limitações relevantes
 
@@ -206,7 +206,7 @@ O esquemático evita isso ao usar RN3 puxando para 3,3 V, o que é a topologia c
 de saída do sensor só puxa para baixo, e quem define o nível alto é o pull-up em 3,3 V. Para que
 isso realmente funcione na montagem física, a saída do sensor precisa ser genuinamente coletor
 aberto, sem nenhum caminho interno para a alimentação de 24 V. Vale medir com o multímetro antes de
-ligar na Pi. Ver [P4](09-pendencias-e-roadmap.md).
+ligar na Pi. Ver [P4](07-pendencias-e-roadmap.md).
 
 ## 3.6 Chave de fim de curso KW11-3Z-3 (CF01 a CF10)
 
@@ -235,7 +235,7 @@ acionados pelo jogador, o botão de início de partida, e o monitoramento de pos
 por exemplo confirmar que o injetor voltou ao repouso.
 
 O esquemático não identifica qual chave cumpre qual papel. Isso é uma lacuna a resolver na montagem
-e está registrado em [P7](09-pendencias-e-roadmap.md).
+e está registrado em [P7](07-pendencias-e-roadmap.md).
 
 ### O problema do repique
 
@@ -247,7 +247,7 @@ O tratamento pode ser feito em hardware, com um filtro RC seguido de um Schmitt 
 software, ignorando novas transições dentro de uma janela de tempo. A biblioteca `RPi.GPIO` já
 oferece o parâmetro `bouncetime` no método `add_event_detect`, que resolve o problema de forma
 direta. O código atual não trata repique, porque ainda não implementa detecção de eventos. Está
-registrado em [P9](09-pendencias-e-roadmap.md).
+registrado em [P9](07-pendencias-e-roadmap.md).
 
 ## 3.7 Solenoides (SL01 a SL10)
 
@@ -295,7 +295,7 @@ queima em segundos. O software precisa garantir o desligamento, e é boa prátic
 proteção em hardware que corte o acionamento independentemente do software. Este ponto é o mais
 crítico da lista, porque uma falha de software aqui significa dano físico.
 
-Tudo isso está detalhado em [P2](09-pendencias-e-roadmap.md).
+Tudo isso está detalhado em [P2](07-pendencias-e-roadmap.md).
 
 ## 3.8 LEDs e resistores (D1 a D12, R1 a R12)
 
@@ -331,7 +331,7 @@ I = (3,6 V - 2 V) / 180 Ω ≈ 8,9 mA
 Ou seja, os LEDs vão acender com menos da metade da corrente pretendida. Ainda ficam visíveis, mas
 bem mais fracos do que o projeto previa. Se o brilho for insuficiente na montagem, basta reduzir o
 resistor para algo em torno de 82 ohms para voltar aos 20 mA. Registrado em
-[P10](09-pendencias-e-roadmap.md).
+[P10](07-pendencias-e-roadmap.md).
 
 Vale observar que usar um L293D para acender LEDs é um desperdício considerável de recurso: um CI de
 16 pinos e quatro meias-pontes com diodos de proteção para acionar quatro LEDs. Um ULN2803, que tem
