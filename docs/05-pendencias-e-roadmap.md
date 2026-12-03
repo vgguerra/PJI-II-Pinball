@@ -1,12 +1,11 @@
 [Voltar ao índice](../README.md)
 
-# 09. Pendências e roadmap
+# 05. Pendências e roadmap
 
-Este documento lista o que está errado, o que está faltando e em que ordem atacar. Os itens vêm de
-três fontes: problemas relatados pela equipe anterior no relatório final, divergências encontradas ao
-comparar o esquemático com o código, e lacunas de projeto identificadas na revisão.
+Este documento lista o que está errado, o que está faltando e em que ordem atacar. Os itens vêm da
+revisão do esquemático e do levantamento do que ainda não foi projetado ou montado.
 
-## 9.1 Resumo por prioridade
+## 5.1 Resumo por prioridade
 
 | Item | Assunto | Gravidade |
 |---|---|---|
@@ -17,11 +16,9 @@ comparar o esquemático com o código, e lacunas de projeto identificadas na rev
 | [P5](#p5-pull-up-do-barramento-i2c-não-verificado) | Pull-up do I²C não verificado para cabo longo | Médio |
 | [P6](#p6-pull-up-fraco-nos-sensores-cf01-a-cf08) | Pull-up interno fraco em CF01 a CF08 | Médio |
 | [P7](#p7-mapeamento-de-sensores-não-documentado) | Mapeamento de sensores não documentado | Médio |
-| [P8](#p8-licença-declarada-mas-ausente) | Licença declarada mas sem arquivo | Médio |
+| [P8](#p8-repositório-sem-arquivo-de-licença) | Repositório sem arquivo de licença | Médio |
 | [P9](#p9-repique-de-contato-sem-tratamento) | Repique de contato sem tratamento | Médio |
 | [P10](#p10-corrente-dos-leds-abaixo-do-previsto) | Corrente dos LEDs abaixo do previsto | Baixo |
-| [P11](#p11-arquivos-3d-originais-não-recuperados) | Arquivos 3D originais não recuperados | Médio |
-| [P12](#p12-problemas-menores-de-código) | Problemas menores de código | Baixo |
 
 ## P1. Conflito de endereço I2C nos três PCF8574
 
@@ -39,7 +36,7 @@ leitura, os três tentam responder ao mesmo tempo e o resultado é indefinido.
 
 ### Por que isso importa tanto
 
-O relatório da etapa anterior descreve "falhas intermitentes no reconhecimento de sensores",
+Há registro de "falhas intermitentes no reconhecimento de sensores",
 "dificuldades na comunicação via barramento I²C" e "inconsistências no funcionamento de módulos
 externos", que exigiram "reconfiguração de endereços" e "substituição de componentes". Esses sintomas
 são exatamente o que um conflito de endereço produz. É bem provável que este seja o problema raiz por
@@ -76,11 +73,12 @@ pcf_sol2 = rasp.adiciona_modulo(0x21)
 pcf_leds = rasp.adiciona_modulo(0x22)
 ```
 
-### Pendência associada no código
+### Reflexo no código
 
-O `src/main.py` usa hoje o endereço `0x27`, que corresponde a A0, A1 e A2 todos em nível alto. Não
-corresponde nem ao esquemático nem ao firmware da simulação, que usam `0x20`. As três fontes precisam
-ficar coerentes.
+Nenhum programa fala com os expansores ainda. Quando esse acesso for escrito, os três endereços
+devem sair do mapa de I/O único sugerido em
+[03. Software, seção 3.6](03-software.md#36-estrutura-de-código-sugerida), e não espalhados pelo
+código, para que a correção de uma ligação física continue sendo a edição de uma linha.
 
 ## P2. Acionamento das solenoides não projetado
 
@@ -95,8 +93,9 @@ carga.
 Um pino de PCF8574 drena no máximo 25 mA. Uma solenoide de flipper de pinball puxa vários ampères no
 pulso. Ligar uma na outra destrói o expansor imediatamente.
 
-Há também uma divergência entre documentos: o relatório afirma que os L293D serviriam de driver tanto
-para os LEDs quanto para as solenoides, mas o esquemático só implementa o caminho dos LEDs.
+Há também uma divergência entre a intenção documentada e o desenho: os L293D deveriam servir de
+driver tanto para os LEDs quanto para as solenoides, mas o esquemático só implementa o caminho dos
+LEDs.
 
 ### Por que o L293D não resolve
 
@@ -215,7 +214,7 @@ sensores. Um pull-up fraco em um fio longo é mais suscetível a ruído captado 
 capacitivo, e o sintoma é acionamento fantasma: o software registra um alvo atingido sem que a bola
 tenha passado.
 
-Como CF01 a CF08 são provavelmente os alvos e os botões dos flippers, ou seja, o que mais importa
+Como CF01 a CF08 são os alvos e os botões dos flippers, ou seja, o que mais importa
 para a jogabilidade, vale padronizar. A recomendação é acrescentar uma rede resistiva de 10 kΩ para
 3,3 V nessas oito linhas, igual à RN3, e opcionalmente um capacitor de 100 nF de cada linha para o
 terra, formando um filtro RC que já ajuda no repique tratado em [P9](#p9-repique-de-contato-sem-tratamento).
@@ -231,35 +230,25 @@ de qual sensor cumpre qual papel no jogo.
 Sem essa informação, não é possível escrever a lógica do jogo, porque o software não sabe se o GPIO5
 é o botão do flipper esquerdo ou um alvo do canto superior.
 
-Existem dois caminhos para resolver, e o ideal é fazer os dois.
-
-O primeiro é abrir o projeto no Proteus e inspecionar cada nó, anotando a correspondência. É o
-caminho mais rápido e independe do hardware estar montado.
-
-O segundo é levantar na bancada, com o hardware ligado, usando o programa de diagnóstico proposto em
-[06. Software, seção 6.4](06-software.md#64-o-main-atual). Ele imprime qual GPIO mudou de estado, e
-basta acionar um sensor por vez e anotar. Esse método tem a vantagem de refletir a fiação real, que
-pode divergir do esquemático.
+O levantamento é de bancada, com o hardware ligado: um programa que escute as 16 linhas de entrada e
+imprima qual delas mudou de estado, e então acionar um sensor por vez e anotar. Esse método reflete a
+fiação real, que pode divergir do esquemático.
 
 O resultado deve preencher a tabela da
-[seção 5.2](05-pinout.md#52-mapeamento-sensor-para-gpio) e ser codificado no `config/mapa_io.py`
-sugerido em [06. Software, seção 6.7](06-software.md#67-estrutura-de-código-sugerida).
+[seção 2.5](02-hardware.md#qual-sensor-está-em-qual-gpio) e virar o mapa de I/O do código, conforme
+[03. Software](03-software.md).
 
-## P8. Licença declarada mas ausente
+## P8. Repositório sem arquivo de licença
 
 **Gravidade: médio.**
 
-O README do repositório anterior afirma que o projeto está licenciado sob a MIT License e remete a um
-arquivo `LICENSE`, mas esse arquivo não existe no repositório.
+Este repositório não tem arquivo `LICENSE`.
 
-Juridicamente, código publicado sem licença permanece sob direito autoral integral dos autores, o que
-significa que ninguém tem permissão explícita para usar, modificar ou redistribuir, apesar do que o
-README diz.
+Juridicamente, material publicado sem licença permanece sob direito autoral integral dos autores, o
+que significa que ninguém tem permissão explícita para usar, modificar ou redistribuir.
 
-Como o trabalho é acadêmico e a intenção declarada é clara, a resolução é simples: pedir aos autores
-originais, Daniel Cardoso Fernandes e Roberto da Silva Espindola, que adicionem o arquivo `LICENSE`
-com o texto da MIT ao repositório deles. Enquanto isso não acontecer, este repositório não deve
-declarar licença própria sobre material de terceiros.
+Como o trabalho é acadêmico, a resolução é escolher uma licença e adicionar o arquivo. A MIT é a
+escolha usual para esse tipo de projeto.
 
 ## P9. Repique de contato sem tratamento
 
@@ -272,16 +261,18 @@ acontecer.
 Sem tratamento, um único toque do jogador no botão do flipper é contado como vários acionamentos. A
 pontuação fica errada e a solenoide recebe uma sequência de pulsos em vez de um.
 
-A solução em software é direta, usando o parâmetro `bouncetime` da `RPi.GPIO`:
+A solução em software é pedir o filtro ao próprio kernel, pela uAPI de GPIO, e esperar a borda em vez
+de varrer a linha. É o que o drop target já faz, e serve de modelo para as outras nove chaves:
 
-```python
-GPIO.add_event_detect(pino, GPIO.FALLING,
-                      callback=trata_sensor,
-                      bouncetime=50)   # ignora novas transições por 50 ms
+```c
+/* debounce de 20 ms pedido ao kernel, na própria linha */
+attr.attr.id = GPIO_V2_LINE_ATTR_ID_DEBOUNCE;
+attr.attr.debounce_period_us = 20000;
 ```
 
-Vale notar que essa abordagem também resolve o problema do laço de varredura sem pausa apontado em
-[06. Software](06-software.md), porque troca varredura por interrupção.
+Nem todo driver aceita o pedido. O programa do drop target repete a configuração sem ele e cai para
+um filtro equivalente em software, dizendo qual dos dois ficou em uso. Ver
+[03. Software](03-software.md).
 
 Um cuidado ao escolher o valor: para o botão do flipper, uma janela grande demais impede o jogador de
 acionar em sequência rápida. Entre 20 ms e 50 ms é um ponto de partida razoável, a ajustar em teste.
@@ -317,49 +308,7 @@ Como observação de projeto, e não como erro: usar um L293D para acender quatr
 recurso. Um ULN2803, com oito canais Darlington no mesmo tamanho de encapsulamento, cobriria os doze
 LEDs com dois CIs em vez de três, com queda de tensão menor e custo mais baixo.
 
-## P11. Arquivos 3D originais não recuperados
-
-**Gravidade: médio.**
-
-O relatório descreve em detalhe as peças mecânicas modeladas e impressas e cita os modelos de
-referência usados, mas os arquivos que deram origem às peças da etapa anterior não estão no
-repositório. Há um novo modelo editável do flipper em `mecanica/modelos-3d/`, porém ele ainda precisa
-ser validado no protótipo físico e não substitui os modelos históricos das demais peças.
-
-Se uma peça quebrar, e o relatório registra que peças quebraram durante os testes, será necessário
-reprojetá-la do zero. O trabalho de modelagem, que consumiu boa parte do semestre, está preservado
-apenas nas máquinas de quem o fez.
-
-A ação é recuperar os arquivos com os autores originais e versioná-los em
-`mecanica/modelos-3d/`, junto com um registro dos parâmetros de impressão que funcionaram: material,
-altura de camada, preenchimento e orientação de cada peça.
-
-## P12. Problemas menores de código
-
-**Gravidade: baixo.**
-
-Itens de limpeza no código atual, detalhados em [06. Software](06-software.md).
-
-O `scan()` chama `carregar_entradas()` a cada varredura, reconfigurando os 16 GPIOs milhares de vezes
-por segundo. A configuração pertence ao construtor.
-
-O laço do `main.py` não tem pausa, consumindo 100% de um núcleo e produzindo saída ilegível.
-
-O `import time` do `main.py` não é usado, e a variável `pcf` é criada e nunca utilizada.
-
-O `_envia()` imprime a cada escrita, o que deve virar `logging` com nível de depuração.
-
-O arquivo `requeriments.txt` está com o nome grafado errado e está vazio. Deveria ser
-`requirements.txt` contendo `RPi.GPIO` e `smbus2`.
-
-O `cleanup()` existe mas nunca é chamado, então os GPIOs ficam no último estado ao encerrar.
-
-Falta um método de leitura na classe `Pcf8574`, e um método para escrever os oito bits de uma vez.
-
-O arquivo `src/components/inductive_sensor.py` está vazio no repositório e deve ser implementado ou
-removido.
-
-## 9.2 Ordem de trabalho sugerida
+## 5.2 Ordem de trabalho sugerida
 
 A sequência abaixo respeita as dependências entre as tarefas: cada etapa depende do que vem antes.
 
@@ -378,7 +327,8 @@ flowchart TD
 O raciocínio por trás da ordem é o seguinte.
 
 O mapeamento de I/O vem primeiro porque quase todo o resto depende de saber qual pino é o quê. É
-também a tarefa mais barata e pode ser feita sem hardware montado, abrindo o Proteus.
+também a tarefa que destrava o resto, e o levantamento é de bancada: liga, aciona um sensor por vez e
+anota.
 
 O endereçamento I²C vem em segundo porque nada no lado das saídas funciona de forma controlável
 enquanto os três expansores responderem no mesmo endereço.
@@ -400,10 +350,10 @@ tempo de pulso.
 A lógica do jogo vem depois porque depende de todo o hardware responder de forma confiável. Escrever
 máquina de estados contra hardware instável gera depuração no lugar errado.
 
-## 9.3 Sobre a migração para ESP32 com RTOS
+## 5.3 Sobre a migração para ESP32 com RTOS
 
-A conclusão da etapa anterior foi que a arquitetura ideal usa a Raspberry Pi para alto nível e um
-ESP32 com RTOS para o tempo real. A recomendação é sólida, com uma ressalva de sequenciamento.
+A arquitetura ideal usa a Raspberry Pi para o alto nível e um ESP32 com RTOS para o tempo real. A
+direção é sólida, com uma ressalva de sequenciamento.
 
 Não vale começar por ela. Migrar para uma arquitetura de dois processadores acrescenta um protocolo de
 comunicação, uma segunda toolchain e uma nova classe de bugs de sincronização, tudo isso antes de
@@ -420,4 +370,4 @@ não são usados por nada no projeto atual.
 
 ---
 
-Anterior: [08. Simulação no Proteus](08-simulacao-proteus.md)
+Anterior: [04. Mecânica](04-mecanica.md)

@@ -1,14 +1,35 @@
-# Plunger handle
+# Lançador
 
-Handle do lançador de bolinhas do pinball. O corpo externo vem de
-[`ref/Pinball_Plunger_Handle_v5.stl`](ref/Pinball_Plunger_Handle_v5.stl) sem nenhuma alteração; o que
-mudou foi o interior, refeito para a haste e o parafuso que vamos usar.
+O lançador de bolinhas, em três peças: o pegador que o jogador puxa, o cilindro que fica para dentro
+da mesa e recebe a bola, e o alojamento que se parafusa na parede do gabinete e abriga a mola.
+
+O grosso deste documento é sobre o **pegador**, que é a peça já impressa e ajustada. O corpo externo
+dele vem de [`ref/Pinball_Plunger_Handle_v5.stl`](ref/Pinball_Plunger_Handle_v5.stl) sem nenhuma
+alteração; o que mudou foi o interior, refeito para a haste e o parafuso que vamos usar.
 
 ## Arquivos
+
+Pegador, a peça acabada:
 
 - [`pinball-plunger-handle.scad`](pinball-plunger-handle.scad): importa a referência e refaz o encaixe interno;
 - [`print/pinball-plunger-handle.stl`](print/pinball-plunger-handle.stl): gerado a partir do `.scad`, pronto para fatiar;
 - [`ref/Pinball_Plunger_Handle_v5.stl`](ref/Pinball_Plunger_Handle_v5.stl): referência original, não mexer.
+
+Cilindro e alojamento:
+
+- [`plunger-cylinder.scad`](plunger-cylinder.scad): o cilindro que envolve a haste e fica para dentro
+  do playfield. Prende a cabeça da haste no rebaixo do fundo, segura a ponta da mola no anel do topo
+  e oferece os 30 mm de corpo onde a bola encosta e espera;
+- [`plunger-housing.scad`](plunger-housing.scad): o tubo parafusado na face externa da parede.
+  Engole o cilindro como um pistão, trava o curso pelo cone que estreita o vão e dá o encosto fixo da
+  mola no assento da tampa do fundo;
+- os `.stl` dos dois estão em [`print/`](print/), e o conjunto montado está em `lancador.blend`.
+
+A geometria do conjunto é esta: em repouso o cilindro sobressai 30 mm para dentro da mesa e os outros
+15 preenchem a parede. Puxando 30 mm, a face dele fica rente à parede e o corpo inteiro passa para o
+furo e para o alojamento. O furo nunca abre, então a bola de 27 mm não cai nele, e os 30 mm liberados
+são o espaço por onde ela desce até a frente do lançador. O solenoide não age aqui: ele age sobre o
+cilindro, do lado de dentro do playfield.
 
 ## O que a referência tem por dentro
 

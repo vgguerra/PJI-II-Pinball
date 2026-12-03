@@ -47,8 +47,8 @@ Os principais ajustes estão no início do arquivo: `simulation_servo_shaft`,
 `[6, -54.5, 31]` no sistema da gaiola:
 o corpo do SG90 fica deitado dentro da janela lateral esquerda, o eixo aponta
 para cima e o braço entra no vão na horizontal. A ponta fina do braço longo
-fica à frente e abaixo do alvo, próxima do ponto de amarração. Ao instalar o
-primeiro servo real, esse é o primeiro ponto a conferir.
+fica à frente e abaixo do alvo, próxima do ponto de amarração. É a posição em
+que o servo foi montado.
 
 O alvo sobe pela abertura de aproximadamente 30 x 10 mm do playfield de
 450 x 900 mm. O mecanismo completo permanece abaixo do playfield; somente a
