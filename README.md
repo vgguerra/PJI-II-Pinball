@@ -11,8 +11,9 @@ esquemático.
 
 O pinball ainda não está funcional. A mecânica é a frente mais adiantada: o gabinete e o playfield
 estão prontos, e os flippers e os divisores de inlane e outlane já estão montados na mesa. Em
-software, só o drop target tem acionamento funcionando, validado em bancada. A eletrônica existe
-como esquemático, com erros estruturais levantados, e nada dela foi montado.
+software, só o drop target tem acionamento funcionando, com o servo já montado sob o playfield e
+ligado à Raspberry Pi. A eletrônica do esquemático existe só no papel, com erros estruturais
+levantados, e nada dela foi montado.
 
 | Frente | Situação |
 |---|---|
@@ -21,7 +22,7 @@ como esquemático, com erros estruturais levantados, e nada dela foi montado.
 | Mecânica (cilindro e alojamento do lançador, pé telescópico) | Modelados e exportados, prontos para imprimir |
 | Mecânica (bumpers, injetor, repositor) | Ainda não modelados |
 | Hardware (esquemático) | A refazer: erros estruturais levantados e nada montado |
-| Software (drop target) | Funcionando: ciclo completo em C, validado em bancada |
+| Software (drop target) | Funcionando: ciclo completo em C, com o servo montado sob o playfield |
 | Software (lógica do jogo) | Não iniciado |
 | Montagem e integração final | Não iniciado |
 
@@ -45,8 +46,14 @@ primeira vez que o caminho da bola até o dreno existe de verdade.
 ![Os flippers sendo acionados com a bola em jogo](docs/assets/pinball-em-funcionamento.gif)
 
 Os flippers rebatendo a bola. O acionamento é mecânico, pelo botão e pela haste de cada lado, que
-fazem parte do próprio mecanismo impresso — continua sem nenhuma eletrônica instalada: nenhum
-sensor, solenoide, LED, fio, conector ou placa.
+fazem parte do próprio mecanismo impresso: não há solenoide nos flippers.
+
+![A Raspberry Pi ligada ao servo do drop target sob o playfield](docs/assets/drop-target-sob-a-mesa.gif)
+
+Por baixo da mesa, a única eletrônica que existe: o servo SG90 na gaiola do drop target, montada sob
+o playfield, com os fios descendo até a Raspberry Pi. Fora isso a mesa continua sem instalação
+nenhuma — nenhum sensor do esquemático, nenhuma solenoide, nenhum LED, nenhum PCF8574 e nenhum
+L293D.
 
 Vale destacar também um erro no esquemático: os três expansores PCF8574 estão com os pinos de
 endereço interligados e aterrados, o que os coloca todos em `0x20`. É daí que vêm as falhas
